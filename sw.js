@@ -1,10 +1,11 @@
-const CACHE_NAME = "prcs-calc-v8";
+const CACHE_NAME = "prcs-calc-v9";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./icon-192.png",
-  "./icon-512.png"
+  "./icon-192-maskable.png",
+  "./icon-512-maskable.png",
+  "./apple-touch-icon.png"
 ];
 
 // Install & cache core files
