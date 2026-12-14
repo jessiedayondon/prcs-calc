@@ -2620,26 +2620,24 @@ T595,34000,0`;
      }
 
      /* ---------------------------------------------------------------
-        INTEGRITY GUARD for the tank correction values.
+        The Google Sheet is the single source of truth for correction
+        values. To change the numbers, edit the sheet — the app syncs
+        them to every device.
 
-        The sheet stays editable, but a sheet (or cached) edit is only
-        APPLIED if its data matches the approved fingerprint below.
-        Anything else is rejected and the trusted built-in table is used.
+        SECURITY depends on the sheet's SHARING setting:
+          Set "General access" to "Anyone with the link = VIEWER".
+        That makes Google's login the lock — only you (and anyone you
+        explicitly give edit access) can change the numbers. Never set
+        it to "Editor". With Viewer, a random visitor can read the data
+        but cannot change what the app calculates.
 
-        To approve a NEW set of correction values:
-          1. Update the Google Sheet.
-          2. Open the app, Sync, and read the DevTools console: on a
-             mismatch it logs the "Got:" hash of the new data.
-          3. Paste that hash into APPROVED_DATA_HASH and commit.
-        Because step 3 needs GitHub push access (which you control with
-        2FA / branch protection), no one who can only edit the sheet can
-        change the numbers the app actually uses.
+        The fingerprint below is NOT a lock. It only lets the app tell
+        you WHEN the correction values have actually changed since the
+        last sync (ignoring harmless formatting differences).
      ----------------------------------------------------------------- */
-     const APPROVED_DATA_HASH =
-       "63452d8834760356e6829cd13f22b905ddb87421121c3d993bc8e83b335eb2af";
 
-     // Canonical, format-independent serialization of the parsed data, so the
-     // fingerprint depends on the VALUES, not on CSV whitespace/line endings.
+     // Canonical, format-independent serialization (so a change is detected
+     // by VALUES, not by CSV whitespace / column order / line endings).
      function canonicalData(data) {
        const rows = [];
        for (const tank of Object.keys(data).sort()) {
@@ -2649,30 +2647,15 @@ T595,34000,0`;
      }
 
      async function fingerprint(data) {
-       const bytes = new TextEncoder().encode(canonicalData(data));
-       const digest = await crypto.subtle.digest("SHA-256", bytes);
-       return Array.from(new Uint8Array(digest))
-         .map((b) => b.toString(16).padStart(2, "0"))
-         .join("");
-     }
-
-     // True only if `data` matches the approved fingerprint.
-     async function isApproved(data) {
        try {
-         const fp = await fingerprint(data);
-         if (fp !== APPROVED_DATA_HASH) {
-           console.warn(
-             "[prcs-calc] Correction data failed the integrity check.\n" +
-             "Expected: " + APPROVED_DATA_HASH + "\n" +
-             "Got:      " + fp + "\n" +
-             "If this change is intentional, set APPROVED_DATA_HASH to the 'Got' value and commit."
-           );
-         }
-         return fp === APPROVED_DATA_HASH;
+         const bytes = new TextEncoder().encode(canonicalData(data));
+         const digest = await crypto.subtle.digest("SHA-256", bytes);
+         return Array.from(new Uint8Array(digest))
+           .map((b) => b.toString(16).padStart(2, "0"))
+           .join("");
        } catch (e) {
-         // No Web Crypto (e.g. opened over file://, not https) — fail closed.
-         console.error("[prcs-calc] Integrity check unavailable:", e);
-         return false;
+         // No Web Crypto (e.g. opened over file://) — compare the string directly.
+         return canonicalData(data);
        }
      }
 
@@ -2829,29 +2812,14 @@ T595,34000,0`;
        }
      }
     
-      async function loadLocalData() {
-         const stored = localStorage.getItem("tank_csv_data");
-         let data = parseCSV(stored || DEFAULT_CSV);
-         let lastSync = localStorage.getItem("tank_last_sync") || "Built-in default data";
-
-         // Never trust cached values that don't match the approved fingerprint:
-         // discard them and fall back to the built-in trusted table.
-         if (stored && !(await isApproved(data))) {
-           data = parseCSV(DEFAULT_CSV);
-           try {
-             localStorage.removeItem("tank_csv_data");
-             localStorage.removeItem("tank_last_sync");
-           } catch (e) { /* ignore storage errors */ }
-           statusText.textContent =
-             "⚠ Stored data failed verification — reverted to trusted built-in values.";
-         } else {
-           statusText.textContent = "Offline Ready • Last sync: " + lastSync;
-         }
-
-         calibrationData = data;
+      function loadLocalData() {
+         const savedCSV = localStorage.getItem("tank_csv_data") || DEFAULT_CSV;
+         const lastSync = localStorage.getItem("tank_last_sync") || "Built-in default data";
+         calibrationData = parseCSV(savedCSV);
          populateDropdown();
          loadSelections();
          updateEmptyVolume();
+         statusText.textContent = "Offline Ready • Last sync: " + lastSync;
        }
 
     
@@ -2866,18 +2834,26 @@ T595,34000,0`;
          if (!response.ok) throw new Error("Network error");
          const csvText = await response.text();
 
-         // Verify the sheet BEFORE trusting or storing it. A sheet edit that
-         // isn't approved in code is rejected — the good values stay in place.
+         // Guard against an empty / error response (e.g. sheet deleted or a
+         // Google error page): never overwrite good data with nothing.
          const incoming = parseCSV(csvText);
-         if (!(await isApproved(incoming))) {
-           statusText.textContent =
-             "⚠ Sheet data failed verification — update rejected. Using trusted values.";
-           return;
-         }
+         if (!Object.keys(incoming).length) throw new Error("Empty or invalid sheet data");
+
+         const newFp = await fingerprint(incoming);
+         const prevFp = localStorage.getItem("tank_data_fp");
 
          localStorage.setItem("tank_csv_data", csvText);
          localStorage.setItem("tank_last_sync", new Date().toLocaleString());
-         await loadLocalData();
+         localStorage.setItem("tank_data_fp", newFp);
+         loadLocalData();
+
+         // Tell the operator when the correction values actually changed.
+         if (prevFp && prevFp !== newFp) {
+           statusText.textContent =
+             "✓ Synced • Correction values UPDATED (" + new Date().toLocaleString() + ")";
+         } else {
+           statusText.textContent = "✓ Synced • " + new Date().toLocaleString();
+         }
        } catch (err) {
          statusText.textContent = "Sync failed (Offline). Using saved data.";
        }
@@ -2964,12 +2940,11 @@ T595,34000,0`;
      resetBtn.addEventListener("click", resetFields);
      syncBtn.addEventListener("click", syncData);
     
-      loadLocalData().then(() => {
-        loadInputs();
-        updateEmptyVolume();
-        loadResults();
-        syncData();
-      });
+      loadLocalData();
+      loadInputs();
+      updateEmptyVolume();
+      loadResults();
+      syncData();
 
     })();
   </script>
