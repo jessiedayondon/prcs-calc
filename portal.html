@@ -355,7 +355,7 @@
       transform: scale(0.96);
     }
 
-    /* Phone Frame Embedding Live ./index.html */
+    /* Phone Frame Embedding Live App */
     .phone-wrap {
       display: flex;
       flex-direction: column;
@@ -543,7 +543,7 @@
       color: var(--text-sub);
     }
 
-    /* Install & QR Section */
+    /* Install Section */
     .install-card {
       padding: 26px;
       border-top: 3px solid var(--crimson-600);
@@ -554,7 +554,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
       padding-bottom: 22px;
       margin-bottom: 22px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
@@ -566,49 +566,6 @@
       letter-spacing: 0.8px;
       text-transform: uppercase;
       color: #fca5a5;
-    }
-
-    .qr-box {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 11px 14px;
-      border-radius: 16px;
-      background: rgba(10, 14, 24, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    .qr-frame {
-      width: 88px;
-      height: 88px;
-      padding: 7px;
-      border-radius: 11px;
-      background: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .qr-frame svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .qr-text strong {
-      display: block;
-      font-size: 13px;
-      color: #ffffff;
-    }
-
-    .qr-text span {
-      display: block;
-      font-size: 11.5px;
-      line-height: 1.4;
-      color: var(--text-muted);
-      margin-top: 3px;
-      max-width: 170px;
     }
 
     .os-grid {
@@ -737,7 +694,7 @@
   <!-- Top Navigation -->
   <header class="navbar">
     <div class="container navbar-inner">
-      <a href="./index.html" class="brand">
+      <a href="https://jessiedayondon.github.io/prcs-calc/index.html" class="brand">
         <span class="brand-dot" aria-hidden="true"></span>
         <span class="brand-name">Prcs-calc</span>
         <span class="version-pill mono">PWA • OFFLINE ENGINE</span>
@@ -745,7 +702,7 @@
 
       <div class="nav-right">
         <span class="author-pill">Jessie</span>
-        <a href="./index.html" class="btn-primary btn-nav">
+        <a href="https://jessiedayondon.github.io/prcs-calc/index.html" class="btn-primary btn-nav">
           <span>Open Full App</span>
           <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -789,7 +746,7 @@
         </div>
 
         <div class="hero-actions">
-          <a href="./index.html" class="btn-primary btn-hero">
+          <a href="https://jessiedayondon.github.io/prcs-calc/index.html" class="btn-primary btn-hero">
             <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -806,12 +763,12 @@
         </div>
 
         <div class="share-bar">
-          <span id="shareUrlText" class="share-url mono">./index.html</span>
+          <span id="shareUrlText" class="share-url mono">https://jessiedayondon.github.io/prcs-calc/index.html</span>
           <button type="button" id="copyLinkBtn" class="btn-copy-link">Copy Link</button>
         </div>
       </div>
 
-      <!-- Live Embedded ./index.html in Demo Mode -->
+      <!-- Live Embedded App in Demo Mode -->
       <div class="phone-wrap">
         <div class="phone-chassis">
           <div class="phone-top-bar">
@@ -823,13 +780,13 @@
             <iframe
               id="liveAppFrame"
               class="app-iframe"
-              src="./index.html?demo=1"
+              src="https://jessiedayondon.github.io/prcs-calc/index.html?demo=1"
               title="Prcs-calc Live Interactive Demo"
               loading="eager"
             ></iframe>
           </div>
         </div>
-        <span class="phone-caption mono">↑ Actual index.html running live — use the module dropdown inside to try all 4 tools</span>
+        <span class="phone-caption mono">↑ Actual app running live — use the module dropdown inside to try all 4 tools</span>
       </div>
     </section>
 
@@ -882,22 +839,14 @@
       </div>
     </section>
 
-    <!-- Mobile Install Guide + Offline QR -->
+    <!-- Mobile Install Guide -->
     <section id="installGuide" class="section">
       <div class="glass-card install-card">
         <div class="install-header">
           <div>
             <span class="install-eyebrow mono">Instant Floor Deployment</span>
             <h2 class="section-title" style="margin-top: 4px;">Install on Your Phone (No App Store Needed)</h2>
-            <p class="section-sub">Scan the QR code with your phone camera or follow the quick steps below.</p>
-          </div>
-
-          <div class="qr-box">
-            <div id="qrFrame" class="qr-frame" aria-label="QR Code to launch Prcs-calc"></div>
-            <div class="qr-text">
-              <strong>Scan to Launch</strong>
-              <span>Opens <span class="mono" style="color:#f8fafc;">index.html</span> directly on your phone.</span>
-            </div>
+            <p class="section-sub">Open or copy the app link above in your mobile browser and follow the quick steps below.</p>
           </div>
         </div>
 
@@ -908,7 +857,7 @@
               <h3>Android (Chrome / Edge)</h3>
             </div>
             <ol class="os-list">
-              <li>Tap <strong>Launch Web App</strong> above to open <span class="mono">index.html</span>.</li>
+              <li>Open <a href="https://jessiedayondon.github.io/prcs-calc/index.html" style="color:#ffffff;">https://jessiedayondon.github.io/prcs-calc/index.html</a> in Chrome.</li>
               <li>Tap the <strong>⋮ (three dots)</strong> menu at the top-right of Chrome.</li>
               <li>Tap <strong class="hl-green">Install app</strong> or <strong class="hl-green">Add to Home screen</strong>.</li>
             </ol>
@@ -920,7 +869,7 @@
               <h3>iPhone / iPad (Safari)</h3>
             </div>
             <ol class="os-list">
-              <li>Open the link in <strong>Safari</strong> and tap <strong>Launch Web App</strong>.</li>
+              <li>Open <a href="https://jessiedayondon.github.io/prcs-calc/index.html" style="color:#ffffff;">https://jessiedayondon.github.io/prcs-calc/index.html</a> in <strong>Safari</strong>.</li>
               <li>Tap the <strong>Share icon</strong> (square with upward arrow) at the bottom.</li>
               <li>Scroll down and tap <strong class="hl-sky">Add to Home Screen</strong>.</li>
             </ol>
@@ -939,20 +888,21 @@
 
   <script>
     (function () {
+      const APP_URL = "https://jessiedayondon.github.io/prcs-calc/index.html";
+
       // 1. Reload embedded live app demo
       const liveAppFrame = document.getElementById("liveAppFrame");
       const reloadDemoBtn = document.getElementById("reloadDemoBtn");
       if (reloadDemoBtn && liveAppFrame) {
         reloadDemoBtn.addEventListener("click", () => {
-          liveAppFrame.src = "./index.html?demo=" + Date.now();
+          liveAppFrame.src = APP_URL + "?demo=" + Date.now();
         });
       }
 
-      // 2. Resolve live index.html URL & Copy Link
-      const appUrl = new URL("./index.html", window.location.href).href;
+      // 2. Display & Copy official app URL
       const shareUrlEl = document.getElementById("shareUrlText");
       if (shareUrlEl) {
-        shareUrlEl.textContent = appUrl;
+        shareUrlEl.textContent = APP_URL;
       }
 
       const copyBtn = document.getElementById("copyLinkBtn");
@@ -960,10 +910,10 @@
         copyBtn.addEventListener("click", async () => {
           try {
             if (navigator.clipboard && window.isSecureContext) {
-              await navigator.clipboard.writeText(appUrl);
+              await navigator.clipboard.writeText(APP_URL);
             } else {
               const temp = document.createElement("textarea");
-              temp.value = appUrl;
+              temp.value = APP_URL;
               temp.style.position = "fixed";
               temp.style.opacity = "0";
               document.body.appendChild(temp);
@@ -999,156 +949,6 @@
           }
         });
       }
-
-      // 4. Self-Contained Offline QR Code Generator (Byte Mode, ECC L)
-      function renderOfflineQr(targetEl, text) {
-        if (!targetEl) return;
-        const data = new TextEncoder().encode(text);
-        const versions = [
-          { v: 1, cap: 17, total: 26, ecc: 7, align: [] },
-          { v: 2, cap: 32, total: 44, ecc: 10, align: [6, 18] },
-          { v: 3, cap: 53, total: 70, ecc: 15, align: [6, 22] },
-          { v: 4, cap: 78, total: 100, ecc: 20, align: [6, 26] },
-          { v: 5, cap: 106, total: 134, ecc: 26, align: [6, 30] },
-          { v: 6, cap: 134, total: 172, ecc: 36, align: [6, 34] }
-        ];
-        const cfg = versions.find((item) => data.length <= item.cap) || versions[versions.length - 1];
-        const payload = data.slice(0, cfg.cap);
-        const size = cfg.v * 4 + 17;
-
-        const exp = new Uint8Array(512), log = new Uint8Array(256);
-        let x = 1;
-        for (let i = 0; i < 255; i++) {
-          exp[i] = x; log[x] = i;
-          x = (x << 1) ^ (x & 128 ? 0x11d : 0);
-        }
-        for (let i = 255; i < 512; i++) exp[i] = exp[i - 255];
-        const gfMul = (a, b) => (a && b ? exp[log[a] + log[b]] : 0);
-
-        let gen = [1];
-        for (let i = 0; i < cfg.ecc; i++) {
-          const next = new Array(gen.length + 1).fill(0);
-          for (let j = 0; j < gen.length; j++) {
-            next[j] ^= gen[j];
-            next[j + 1] ^= gfMul(gen[j], exp[i]);
-          }
-          gen = next;
-        }
-
-        const bits = [];
-        const pushBits = (val, len) => {
-          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
-        };
-        pushBits(0b0100, 4);
-        pushBits(payload.length, 8);
-        payload.forEach((b) => pushBits(b, 8));
-        const dataCodewords = cfg.total - cfg.ecc;
-        pushBits(0, Math.min(4, dataCodewords * 8 - bits.length));
-        while (bits.length % 8) bits.push(0);
-
-        const cw = [];
-        for (let i = 0; i < bits.length; i += 8) {
-          let byte = 0;
-          for (let b = 0; b < 8; b++) byte = (byte << 1) | bits[i + b];
-          cw.push(byte);
-        }
-        const pads = [0xec, 0x11];
-        for (let i = 0; cw.length < dataCodewords; i++) cw.push(pads[i % 2]);
-
-        const rem = new Array(cfg.ecc).fill(0);
-        for (const byte of cw) {
-          const factor = byte ^ rem.shift();
-          rem.push(0);
-          for (let i = 0; i < cfg.ecc; i++) rem[i] ^= gfMul(gen[i + 1], factor);
-        }
-        const allCw = cw.concat(rem);
-
-        const mat = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
-        const res = Array.from({ length: size }, () => new Uint8Array(size));
-        const setMod = (r, c, v, lock = true) => {
-          if (r >= 0 && r < size && c >= 0 && c < size) {
-            mat[r][c] = v ? 1 : 0;
-            if (lock) res[r][c] = 1;
-          }
-        };
-
-        const placeFinder = (r0, c0) => {
-          for (let r = -1; r <= 7; r++) {
-            for (let c = -1; c <= 7; c++) {
-              const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
-              const dark = inBox && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
-              setMod(r0 + r, c0 + c, dark);
-            }
-          }
-        };
-        placeFinder(0, 0);
-        placeFinder(0, size - 7);
-        placeFinder(size - 7, 0);
-
-        if (cfg.align.length) {
-          const center = cfg.align[1];
-          for (let r = -2; r <= 2; r++) {
-            for (let c = -2; c <= 2; c++) {
-              setMod(center + r, center + c, Math.max(Math.abs(r), Math.abs(c)) !== 1);
-            }
-          }
-        }
-
-        for (let i = 8; i < size - 8; i++) {
-          setMod(6, i, i % 2 === 0);
-          setMod(i, 6, i % 2 === 0);
-        }
-        setMod(size - 8, 8, 1);
-
-        for (let i = 0; i < 9; i++) {
-          if (i !== 6) { res[8][i] = 1; res[i][8] = 1; }
-        }
-        for (let i = 0; i < 8; i++) {
-          res[8][size - 1 - i] = 1;
-          res[size - 1 - i][8] = 1;
-        }
-
-        let bitIdx = 0, up = true;
-        for (let col = size - 1; col > 0; col -= 2) {
-          if (col === 6) col--;
-          for (let i = 0; i < size; i++) {
-            const r = up ? size - 1 - i : i;
-            for (let dc = 0; dc < 2; dc++) {
-              const c = col - dc;
-              if (!res[r][c]) {
-                const byte = allCw[bitIdx >> 3] || 0;
-                const rawBit = (byte >> (7 - (bitIdx & 7))) & 1;
-                const masked = rawBit ^ (((r + c) % 2 === 0) ? 1 : 0);
-                mat[r][c] = masked;
-                bitIdx++;
-              }
-            }
-          }
-          up = !up;
-        }
-
-        const fmt = 0x77c4;
-        for (let i = 0; i < 15; i++) {
-          const bit = (fmt >> i) & 1;
-          if (i < 6) setMod(8, i, bit);
-          else if (i < 8) setMod(8, i + 1, bit);
-          else setMod(8, size - 15 + i, bit);
-
-          if (i < 8) setMod(size - 1 - i, 8, bit);
-          else if (i < 9) setMod(15 - i, 8, bit);
-          else setMod(14 - i, 8, bit);
-        }
-
-        let paths = "";
-        for (let r = 0; r < size; r++) {
-          for (let c = 0; c < size; c++) {
-            if (mat[r][c] === 1) paths += `M${c},${r}h1v1h-1z`;
-          }
-        }
-        targetEl.innerHTML = `<svg viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges"><path d="${paths}" fill="#0f172a"/></svg>`;
-      }
-
-      renderOfflineQr(document.getElementById("qrFrame"), appUrl);
     })();
   </script>
 </body>
