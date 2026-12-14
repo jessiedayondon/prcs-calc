@@ -1,0 +1,3570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Prcs-calc</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./icon-192-maskable.png" />
+  <style>
+    :root {
+      --bg-page: #0f172a;
+      --bg-card: #ffffff;
+      --bg-input: #f8fafc;
+      --border-subtle: #e2e8f0;
+      --border-focus: #dc2626;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --crimson-600: #dc2626;
+      --crimson-700: #b91c1c;
+      --crimson-800: #991b1b;
+      --crimson-950: #450a0a;
+      --emerald-600: #16a34a;
+      --emerald-700: #15803d;
+      --emerald-bg: rgba(220, 252, 231, 0.92);
+      --amber-400: #fbbf24;
+      --red-600: #dc2626;
+      --red-bg: rgba(254, 226, 226, 0.92);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    /* Main Mobile Viewport Container */
+    .app-screen {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      overscroll-behavior: none;
+      background-color: #14080a;
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(15, 23, 42, 0.16) 0%,
+          rgba(15, 23, 42, 0) 45%,
+          rgba(15, 23, 42, 0.18) 100%
+        ),
+        /* PASTE YOUR BASE64 WEBP BACKGROUND URL BELOW IF NEEDED */
+        url("");
+      background-size: cover;
+      background-position: 62% 55%;
+      background-repeat: no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding:
+        max(6px, env(safe-area-inset-top))
+        clamp(10px, 3vw, 14px)
+        max(8px, env(safe-area-inset-bottom));
+      overflow: hidden;
+    }
+
+    /* Subtle crimson top accent bar */
+    .app-screen::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--crimson-950), var(--crimson-600), var(--crimson-950));
+      z-index: 2;
+    }
+
+    .app-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      gap: clamp(5px, 0.8dvh, 9px);
+      overflow: hidden;
+    }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 6px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 100;
+    }
+
+    .brand-mark {
+      flex-shrink: 0;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #86efac 0%, #22c55e 55%, #15803d 100%);
+      box-shadow:
+        0 0 0 2px rgba(74, 222, 128, 0.25),
+        0 0 8px rgba(34, 197, 94, 0.85);
+      animation: onlinePulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes onlinePulse {
+      0%, 100% {
+        box-shadow:
+          0 0 0 2px rgba(74, 222, 128, 0.25),
+          0 0 7px rgba(34, 197, 94, 0.75);
+      }
+      50% {
+        box-shadow:
+          0 0 0 4px rgba(74, 222, 128, 0.16),
+          0 0 11px rgba(74, 222, 128, 0.95);
+      }
+    }
+
+    .app-title {
+      font-size: clamp(19px, 5vw, 22px);
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(15, 23, 42, 0.85);
+    }
+
+    .app-subtitle {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.35px;
+      color: #f8fafc;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      padding: 3px 9px;
+      border-radius: 999px;
+      line-height: 1.25;
+    }
+
+    /* Low-blur clear smoked glass cards */
+    .card {
+      background: linear-gradient(165deg, rgba(15, 23, 42, 0.36) 0%, rgba(15, 23, 42, 0.26) 100%);
+      backdrop-filter: blur(3px) saturate(115%);
+      -webkit-backdrop-filter: blur(3px) saturate(115%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 14px;
+      padding: clamp(8px, 1.2dvh, 12px) clamp(11px, 3vw, 14px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(6px, 0.9dvh, 9px);
+      flex-shrink: 1;
+      min-height: 0;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        0 8px 20px -4px rgba(15, 23, 42, 0.38);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #f8fafc;
+      text-transform: none;
+      letter-spacing: 0.65px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .save-status {
+      font-size: 12px;
+      font-weight: 700;
+      color: #4ade80;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .save-status.visible {
+      opacity: 1;
+    }
+
+    .btn-save-sm {
+      background: var(--emerald-600);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      padding: 5px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .btn-save-sm:active {
+      transform: scale(0.96);
+      background: var(--emerald-700);
+    }
+
+    .btn-sync-emerald {
+      background: var(--emerald-600);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .btn-sync-emerald:active {
+      transform: scale(0.96);
+      background: var(--emerald-700);
+    }
+
+    /* Field Groups & Crisp White Labels */
+    .tank-row {
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+    }
+
+    .field-group {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .field-label {
+      font-size: clamp(11px, 2.9vw, 12.5px);
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: 0.25px;
+      padding-left: 2px;
+      white-space: nowrap;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+    }
+
+    .app-input,
+    .app-select {
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-radius: 10px;
+      color: var(--text-primary);
+      font-size: clamp(14.5px, 3.9vw, 16px);
+      line-height: 1.25;
+      font-weight: 700;
+      padding: clamp(7px, 1.1dvh, 10px) 11px;
+      outline: none;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .app-input::placeholder {
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .app-input:focus,
+    .app-select:focus {
+      background-color: #ffffff;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(220, 238, 38, 0.25);
+    }
+
+    .app-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 15px;
+      padding-right: 32px;
+    }
+
+    .cip-tag {
+      background: rgba(15, 23, 42, 0.88);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 10px;
+      padding: 0 14px;
+      height: calc(clamp(7px, 1.1dvh, 10px) * 2 + 1.25em + 3px);
+      min-height: 36px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    /* CIP Status Bar */
+    .cip-status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cip-badge {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: clamp(12px, 3.2vw, 13px);
+      font-weight: 700;
+      background: var(--emerald-bg);
+      color: var(--emerald-700);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      overflow: hidden;
+    }
+
+    .cip-badge-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cip-badge.expired {
+      background: var(--red-bg);
+      color: var(--red-600);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-icon {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      color: var(--text-primary);
+      border-radius: 10px;
+      width: 36px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-icon:active {
+      transform: scale(0.95);
+      background: #ffffff;
+    }
+
+    /* Presets 3-Column Grid */
+    .correction-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .preset-input {
+      font-size: clamp(13.5px, 3.6vw, 15px);
+      padding: clamp(6px, 1dvh, 9px) 24px clamp(6px, 1dvh, 9px) 10px;
+    }
+
+    .preset-unit-tag {
+      right: 8px;
+      font-size: 11px;
+    }
+
+    .field-group.active-tank .field-label {
+      color: #fca5a5;
+    }
+
+    .field-group.active-tank .preset-input {
+      background: #fff5f5;
+      border-color: var(--crimson-600);
+      color: var(--crimson-800);
+    }
+
+    /* Measurements 2x2 Grid */
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(6px, 0.9dvh, 9px) 9px;
+    }
+
+    .input-with-unit {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .measure-input {
+      padding-right: 42px;
+    }
+
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+
+    .unit-tag {
+      position: absolute;
+      right: 10px;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 800;
+      pointer-events: none;
+    }
+
+    /* Action Buttons */
+    .action-row {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-calculate {
+      flex: 1;
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 11px;
+      padding: clamp(10px, 1.4dvh, 13px) 16px;
+      font-size: clamp(14.5px, 3.8vw, 16px);
+      font-weight: 700;
+      letter-spacing: 0.25px;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn-calculate:active {
+      transform: scale(0.985);
+      filter: brightness(0.95);
+    }
+
+    .btn-reset {
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text-primary);
+      border: 1px solid #ffffff;
+      border-radius: 11px;
+      padding: clamp(10px, 1.4dvh, 13px) 18px;
+      font-size: clamp(13.5px, 3.6vw, 15px);
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .btn-reset:active {
+      transform: scale(0.97);
+      background: #ffffff;
+    }
+
+    /* Dark Instrument Results Card */
+    .results-card {
+      background: linear-gradient(165deg, rgba(15, 23, 42, 0.56) 0%, rgba(15, 23, 42, 0.48) 100%);
+      backdrop-filter: blur(4px) saturate(120%);
+      -webkit-backdrop-filter: blur(4px) saturate(120%);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-top: 3px solid var(--crimson-600);
+      border-radius: 14px;
+      padding: clamp(8px, 1.2dvh, 12px) clamp(12px, 3.2vw, 14px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(4px, 0.7dvh, 7px);
+      flex-shrink: 1;
+      min-height: 0;
+      box-shadow: 0 12px 26px -4px rgba(0, 0, 0, 0.45);
+    }
+
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1px;
+    }
+
+    .results-title {
+      font-size: clamp(13px, 3.5vw, 14.5px);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #f8fafc;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+    }
+
+    .btn-copy {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-copy:active {
+      transform: scale(0.96);
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: clamp(13px, 3.4vw, 14.5px);
+      line-height: 1.25;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+    }
+
+    .result-label {
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .result-value {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+    }
+
+    .result-value.error-text {
+      color: #f87171;
+    }
+
+    .result-row.highlight {
+      margin-top: 2px;
+      padding-top: clamp(6px, 1dvh, 8px);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: clamp(14px, 3.8vw, 15.5px);
+    }
+
+    .result-row.highlight .result-label {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .result-row.highlight .result-value {
+      color: var(--amber-400);
+      font-weight: 800;
+    }
+
+    .result-row.highlight.ok .result-value {
+      color: #4ade80;
+    }
+
+    /* CIP Edit Modal */
+    .cip-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .cip-modal-backdrop.open {
+      display: flex;
+    }
+
+    .cip-modal {
+      width: 100%;
+      max-width: 340px;
+      background: #ffffff;
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-top: 4px solid var(--crimson-600);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.3);
+    }
+
+    .cip-modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .cip-modal-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cip-modal .field-label {
+      color: var(--text-secondary);
+      text-shadow: none;
+    }
+
+    .cip-picker-input {
+      width: 100%;
+      color-scheme: light;
+      accent-color: var(--crimson-600);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 9px 10px;
+      outline: none;
+    }
+
+    .cip-picker-input:focus {
+      border-color: var(--crimson-600);
+      background: #ffffff;
+    }
+
+    .cip-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-modal-cancel {
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .btn-modal-ok {
+      background: var(--crimson-600);
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    /* Compact 5-row scrollable wheel popup for Hour & Minute */
+    .wheel-picker-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .wheel-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      cursor: pointer;
+      text-align: left;
+      touch-action: manipulation;
+    }
+
+    .wheel-trigger::after {
+      content: "";
+      flex-shrink: 0;
+      width: 12px;
+      height: 12px;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+    }
+
+    .wheel-menu {
+      position: fixed;
+      z-index: 80;
+      display: none;
+      flex-direction: column;
+      max-height: 180px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      background: #ffffff;
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 4px;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.28);
+      scrollbar-width: thin;
+    }
+
+    .wheel-menu.open {
+      display: flex;
+    }
+
+    .wheel-option {
+      flex-shrink: 0;
+      height: 34px;
+      line-height: 34px;
+      padding: 0 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .wheel-option:hover,
+    .wheel-option:focus-visible {
+      background: #f1f5f9;
+      outline: none;
+    }
+
+    .wheel-option.selected {
+      background: var(--crimson-600);
+      color: #ffffff;
+    }
+
+    /* Header Module Switcher */
+    .module-switcher {
+      position: relative;
+    }
+
+    .module-switch-btn {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 2px 4px 2px 2px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .switch-caret {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 13px;
+      line-height: 1;
+      margin-left: -2px;
+      text-shadow: 0 2px 6px rgba(15, 23, 42, 0.85);
+    }
+
+    .module-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 215px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 6px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 3px solid var(--crimson-600);
+      border-radius: 14px;
+      max-height: 240px;
+      overflow-y: auto;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+      z-index: 60;
+    }
+
+    .module-menu.open {
+      display: flex;
+    }
+
+    .module-option {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease;
+    }
+
+    .module-option:hover {
+      background: #f1f5f9;
+    }
+
+    .module-option.active {
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    /* View Containers */
+    .app-view {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      min-height: 0;
+      gap: clamp(5px, 0.8dvh, 9px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      position: relative;
+      z-index: 1;
+    }
+
+    .app-view.active {
+      display: flex;
+    }
+
+    .app-view > * {
+      flex-shrink: 0;
+    }
+
+    .btn-sync-sm {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .btn-sync-sm:active {
+      transform: scale(0.96);
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .calib-status-note {
+      font-size: 11px;
+      font-weight: 600;
+      color: #cbd5e1;
+      text-align: right;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Tight Gaps + Full Results Card for Tank Volume */
+    #view-calibration.app-view {
+      justify-content: flex-start;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    #view-calibration .card {
+      padding: clamp(9px, 1.3dvh, 13px) 14px;
+      gap: clamp(6px, 0.9dvh, 9px);
+    }
+
+    #view-calibration .app-input,
+    #view-calibration .custom-select-trigger {
+      padding: clamp(8px, 1.2dvh, 11px) 12px;
+      font-size: 16px;
+    }
+
+    #view-calibration .btn-calculate,
+    #view-calibration .btn-reset {
+      padding: clamp(10px, 1.4dvh, 13px) 16px;
+      font-size: 15.5px;
+    }
+
+    #view-calibration .results-card {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      flex-shrink: 1;
+      min-height: 0;
+      padding: clamp(10px, 1.3dvh, 14px) 14px;
+      gap: clamp(4px, 0.7dvh, 6px);
+    }
+
+    #view-calibration .results-header {
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    #view-calibration .result-row {
+      padding: 3px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    #view-calibration .result-label {
+      font-size: 14px;
+    }
+
+    #view-calibration .result-value {
+      font-size: 16px;
+    }
+
+    #view-calibration .result-row.highlight {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      border-bottom: none;
+      margin-top: 2px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(22, 163, 74, 0.16);
+      text-align: center;
+    }
+
+    #view-calibration .result-row.highlight .result-label {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    #view-calibration .result-row.highlight .result-value {
+      font-size: clamp(22px, 3.2dvh, 28px);
+      font-weight: 800;
+      color: #4ade80;
+    }
+
+    /* Custom 5-Row Dropdown */
+    .card.has-open-select {
+      position: relative;
+      z-index: 80;
+    }
+
+    .custom-select-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .custom-select-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: #ffffff;
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      text-align: left;
+    }
+
+    .custom-select-trigger.open {
+      border-color: var(--crimson-600);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+    }
+
+    .custom-select-arrow {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-left: 8px;
+    }
+
+    .custom-select-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      max-height: 218px;
+      overflow-y: auto;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 6px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.28);
+      z-index: 90;
+    }
+
+    .custom-select-menu.open {
+      display: flex;
+    }
+
+    .custom-select-option {
+      width: 100%;
+      flex-shrink: 0;
+      text-align: left;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .custom-select-option.active {
+      background: var(--crimson-600);
+      color: #ffffff;
+    }
+
+    /* Locked Read-Only Constants */
+    .app-input[readonly] {
+      background: #e2e8f0;
+      color: #475569;
+      border-color: #cbd5e1;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    /* Tight Gaps + Full Hero Result Card */
+    #view-gas-volume.app-view {
+      justify-content: flex-start;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    #view-gas-volume .input-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 10px;
+    }
+
+    #view-gas-volume .field-group {
+      min-width: 0;
+    }
+
+    #view-gas-volume .field-label {
+      font-size: clamp(11px, 3vw, 13px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #view-gas-volume .card {
+      padding: clamp(14px, 2dvh, 18px) 16px;
+      gap: clamp(10px, 1.5dvh, 14px);
+    }
+
+    #view-gas-volume .app-input {
+      padding: clamp(12px, 1.8dvh, 16px) 12px;
+      font-size: 16px;
+    }
+
+    #view-gas-volume .btn-calculate,
+    #view-gas-volume .btn-reset {
+      padding: clamp(13px, 1.9dvh, 17px) 16px;
+      font-size: 16px;
+    }
+
+    #view-gas-volume .results-card {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      padding: 16px;
+      gap: 10px;
+    }
+
+    #view-gas-volume .results-header {
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    #view-gas-volume .result-row.highlight {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      border-bottom: none;
+      margin-top: 0;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(22, 163, 74, 0.16);
+      text-align: center;
+    }
+
+    #view-gas-volume .result-row.highlight .result-label {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    #view-gas-volume .result-row.highlight .result-value {
+      font-size: clamp(28px, 4.2dvh, 36px);
+      font-weight: 800;
+      color: #4ade80;
+    }
+
+    /* Tetra Process View */
+    #view-tetra.app-view {
+      justify-content: flex-start;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    #view-tetra .card {
+      padding: clamp(6px, 0.9dvh, 10px) 14px;
+      gap: clamp(4px, 0.6dvh, 7px);
+    }
+
+    #view-tetra .input-grid {
+      gap: 8px 10px;
+    }
+
+    #view-tetra .app-input,
+    #view-tetra .custom-select-trigger {
+      padding: clamp(7px, 1dvh, 9px) 11px;
+      font-size: clamp(14px, 3.8vw, 15.5px);
+    }
+
+    #view-tetra .preset-input {
+      padding-right: 24px;
+    }
+
+    #view-tetra .measure-input {
+      padding-right: 42px;
+    }
+
+    #view-tetra .btn-calculate,
+    #view-tetra .btn-reset {
+      padding: clamp(9px, 1.3dvh, 12px) 16px;
+      font-size: 15px;
+    }
+
+    #view-tetra .results-card {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      flex-shrink: 1;
+      min-height: 0;
+      padding: clamp(8px, 1dvh, 10px) 14px;
+      gap: clamp(4px, 0.6dvh, 6px);
+    }
+
+    #view-tetra .results-header {
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    #view-tetra .result-row {
+      padding: 2px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    #view-tetra .result-label {
+      font-size: 14px;
+    }
+
+    #view-tetra .result-value {
+      font-size: 16px;
+    }
+
+    #view-tetra .result-row.highlight {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2px;
+      margin-top: 2px;
+      padding: 6px 12px;
+      border-bottom: none;
+      border-radius: 12px;
+      background: rgba(22, 163, 74, 0.16);
+      text-align: center;
+    }
+
+    #view-tetra .result-row.highlight .result-label {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    #view-tetra .result-row.highlight .result-value {
+      font-size: clamp(24px, 3.6dvh, 32px);
+      font-weight: 800;
+      color: #4ade80;
+    }
+
+    /* MODULE 4: CONTINEW CORRECTION STYLES */
+    #view-continew.app-view {
+      justify-content: flex-start;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    #view-continew .results-card {
+      flex: 1 0 auto;
+      min-height: 155px;
+      padding: clamp(10px, 1.5dvh, 14px) 14px;
+      gap: clamp(6px, 1dvh, 10px);
+      justify-content: space-between;
+    }
+
+    #view-continew .results-header {
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    #view-continew .result-row.highlight {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      margin-top: 0;
+      padding: 8px 12px;
+      border-top: none;
+      border-radius: 12px;
+      background: rgba(22, 163, 74, 0.16);
+      text-align: center;
+    }
+
+    #view-continew .result-row.highlight .result-label {
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    #view-continew .result-row.highlight .result-value {
+      font-size: clamp(26px, 4dvh, 34px);
+      font-weight: 800;
+      color: #4ade80;
+    }
+
+    #view-continew .continew-log-card {
+      flex: 0 0 auto;
+      padding: 8px 12px;
+      gap: 6px;
+    }
+
+    .continew-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .continew-tab-btn {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      padding: 7px 4px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 12.5px;
+      line-height: 1.2;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .continew-tab-btn small {
+      font-size: 10.5px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .continew-tab-btn.active {
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .continew-sp-input {
+      font-size: clamp(13px, 3.4vw, 14.5px);
+      padding: clamp(6px, 0.9dvh, 8px) 30px clamp(6px, 0.9dvh, 8px) 8px;
+    }
+
+    .continew-sp-unit {
+      right: 6px;
+      font-size: 10px;
+    }
+
+    .spec-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #4ade80;
+      background: rgba(22, 163, 74, 0.22);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .continew-lag-note {
+      padding: 6px 9px;
+      border-radius: 9px;
+      background: rgba(220, 38, 38, 0.22);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .continew-history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 76px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .continew-history-item {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 6px 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: #f8fafc;
+    }
+
+    .continew-history-item .time {
+      color: #94a3b8;
+      font-size: 10.5px;
+      flex-shrink: 0;
+      margin-left: 6px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* === Moving App Entrance === */
+    .app-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: radial-gradient(circle at 50% 42%, #2a0a0e 0%, #0f172a 72%);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .app-splash.hide {
+      opacity: 0;
+      transform: translateY(-14px) scale(1.02);
+      pointer-events: none;
+    }
+
+    .splash-lockup {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      animation: splashPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .splash-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #86efac 0%, #22c55e 55%, #15803d 100%);
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25), 0 0 14px rgba(34, 197, 94, 0.9);
+    }
+
+    .splash-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: #ffffff;
+    }
+
+    .splash-bar {
+      width: 120px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .splash-bar::after {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #991b1b, #dc2626, #f87171);
+      transform-origin: left;
+      animation: splashSweep 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes splashPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes splashSweep {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+
+    /* Staggered UI Glide-In (Identical across all pages & sub-tabs) */
+    .app-container.is-entering .app-header,
+    .app-container.is-entering .app-view.active > *,
+    .app-view.is-switching > * {
+      animation: cardEnter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .app-container.is-entering .app-header { animation-delay: 0.05s; }
+    .app-container.is-entering .app-view.active > *:nth-child(1) { animation-delay: 0.10s; }
+    .app-container.is-entering .app-view.active > *:nth-child(2) { animation-delay: 0.16s; }
+    .app-container.is-entering .app-view.active > *:nth-child(3) { animation-delay: 0.22s; }
+    .app-container.is-entering .app-view.active > *:nth-child(4) { animation-delay: 0.28s; }
+    .app-container.is-entering .app-view.active > *:nth-child(5) { animation-delay: 0.34s; }
+    .app-container.is-entering .app-view.active > *:nth-child(6) { animation-delay: 0.40s; }
+
+    .app-view.is-switching > *:nth-child(1) { animation-delay: 0.02s; }
+    .app-view.is-switching > *:nth-child(2) { animation-delay: 0.08s; }
+    .app-view.is-switching > *:nth-child(3) { animation-delay: 0.14s; }
+    .app-view.is-switching > *:nth-child(4) { animation-delay: 0.20s; }
+    .app-view.is-switching > *:nth-child(5) { animation-delay: 0.26s; }
+    .app-view.is-switching > *:nth-child(6) { animation-delay: 0.32s; }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .app-splash,
+      .splash-lockup,
+      .splash-bar::after,
+      .app-container.is-entering .app-header,
+      .app-container.is-entering .app-view.active > *,
+      .app-view.is-switching > * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="appSplash" class="app-splash" aria-hidden="true">
+    <div class="splash-lockup">
+      <span class="splash-dot"></span>
+      <span class="splash-title">Hello, Cutiepie's 🫶</span>
+    </div>
+    <div class="splash-bar"></div>
+  </div>
+
+  <div id="tetraAppScreen" class="app-screen">
+    <div id="tetraAppContainer" class="app-container">
+      <!-- Shared Top Bar with Dropdown -->
+      <header id="tetraHeader" class="app-header">
+        <div class="module-switcher">
+          <button type="button" id="moduleSwitchBtn" class="module-switch-btn" aria-expanded="false">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span id="activeModuleTitle" class="app-title">Tetra Process</span>
+            <span class="switch-caret">▾</span>
+          </button>
+
+          <div id="moduleMenu" class="module-menu" role="menu">
+            <button type="button" class="module-option active" data-target="view-tetra">Tetra Process</button>
+            <button type="button" class="module-option" data-target="view-calibration">Volume Correction</button>
+            <button type="button" class="module-option" data-target="view-gas-volume">Gas Volume</button>
+            <button type="button" class="module-option" data-target="view-continew">Continew Correction</button>
+          </div>
+        </div>
+
+        <span class="app-subtitle">Jessie</span>
+      </header>
+
+      <!-- WINDOW 1: Tetra Process -->
+      <section id="view-tetra" class="app-view active">
+        <!-- Tank & CIP Card -->
+        <section id="tankCipCard" class="card">
+          <div class="tank-row">
+            <div class="field-group">
+              <label for="tankSelect" class="field-label">Tank</label>
+              <select id="tankSelect" class="app-select" aria-label="Tank">
+                <option value="T702A">T702A</option>
+                <option value="T702B">T702B</option>
+                <option value="T702C">T702C</option>
+                <option value="T451">T451</option>
+                <option value="LINE 9">LINE 9</option>
+              </select>
+            </div>
+            <div class="cip-tag" aria-hidden="true">CIP</div>
+          </div>
+
+          <div class="cip-status-row">
+            <div class="cip-badge" id="cipBadge">
+              <span id="cipIcon">✓</span>
+              <span id="cipText" class="cip-badge-text">CIP Valid until --/--/-- --:--</span>
+            </div>
+            <button type="button" class="btn-icon" id="editCipBtn" title="Edit CIP Start Time" aria-label="Edit CIP Start Time">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- Tank Empty Volume Presets -->
+        <section id="presetsCard" class="card">
+          <div class="card-header">
+            <span class="card-title">Empty Volume Presets</span>
+            <div class="header-actions">
+              <span class="save-status" id="corrSaveStatus">✓</span>
+              <button type="button" class="btn-save-sm" id="saveCorrBtn">Save</button>
+            </div>
+          </div>
+
+          <div class="correction-grid">
+            <div class="field-group" data-corr-tank="T702A">
+              <label for="corrT702A" class="field-label">T702A</label>
+              <div class="input-with-unit">
+                <input type="number" id="corrT702A" class="app-input preset-input" inputmode="decimal" step="any" placeholder="0" aria-label="T702A Empty Volume Preset" />
+                <span class="unit-tag preset-unit-tag">L</span>
+              </div>
+            </div>
+
+            <div class="field-group" data-corr-tank="T702B">
+              <label for="corrT702B" class="field-label">T702B</label>
+              <div class="input-with-unit">
+                <input type="number" id="corrT702B" class="app-input preset-input" inputmode="decimal" step="any" placeholder="0" aria-label="T702B Empty Volume Preset" />
+                <span class="unit-tag preset-unit-tag">L</span>
+              </div>
+            </div>
+
+            <div class="field-group" data-corr-tank="T702C">
+              <label for="corrT702C" class="field-label">T702C</label>
+              <div class="input-with-unit">
+                <input type="number" id="corrT702C" class="app-input preset-input" inputmode="decimal" step="any" placeholder="0" aria-label="T702C Empty Volume Preset" />
+                <span class="unit-tag preset-unit-tag">L</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Batch Parameters Card -->
+        <section id="batchCard" class="card">
+          <div class="field-group">
+            <label for="flavorSelect" class="field-label">Flavor</label>
+            <select id="flavorSelect" class="app-select" aria-label="Flavor">
+              <option value="MMFA" data-theo="581.00">MMFA</option>
+              <option value="MMFO" data-theo="984.15">MMFO</option>
+              <option value="MMFP" data-theo="630.00">MMFP</option>
+              <option value="MMFM" data-theo="700.00">MMFM</option>
+            </select>
+          </div>
+
+          <div id="measurementGrid" class="input-grid">
+            <div class="field-group">
+              <label for="grossVol" class="field-label">Tank Scada Volume</label>
+              <div class="input-with-unit">
+                <input type="text" id="grossVol" class="app-input measure-input" inputmode="decimal" placeholder="0" />
+                <span class="unit-tag">L</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="emptyVol" class="field-label">Empty Volume</label>
+              <div class="input-with-unit">
+                <input type="text" id="emptyVol" class="app-input measure-input" inputmode="decimal" placeholder="0" readonly tabindex="-1" />
+                <span class="unit-tag">L</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="brixVal" class="field-label">Brix Reading</label>
+              <div class="input-with-unit">
+                <input type="text" id="brixVal" class="app-input measure-input" inputmode="decimal" placeholder="0.0" />
+                <span class="unit-tag">°Bx</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="densityVal" class="field-label">Density</label>
+              <div class="input-with-unit">
+                <input type="text" id="densityVal" class="app-input measure-input" inputmode="decimal" placeholder="1.0000" />
+                <span class="unit-tag">g/cm³</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Calculate & Reset -->
+        <div id="actionRow" class="action-row">
+          <button type="button" class="btn-calculate" id="calcBtn">Calculate</button>
+          <button type="button" class="btn-reset" id="resetBtn">Reset</button>
+        </div>
+
+        <!-- Dark Instrument Results Card -->
+        <section class="results-card" id="resultsCard">
+          <div class="results-header">
+            <h2 class="results-title">Results</h2>
+            <button type="button" class="btn-copy" id="copyBtn">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="copyBtnText">Copy Summary</span>
+            </button>
+          </div>
+
+          <div class="result-row">
+            <span class="result-label">Actual Volume:</span>
+            <span class="result-value" id="resNetVol">--</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Actual Weight:</span>
+            <span class="result-value" id="resActWeight">--</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Theo Weight:</span>
+            <span class="result-value" id="resTheoWeight">--</span>
+          </div>
+          <div class="result-row highlight" id="varianceRow">
+            <span class="result-label">Excess / Short:</span>
+            <span class="result-value" id="resVariance">--</span>
+          </div>
+        </section>
+      </section>
+
+      <!-- WINDOW 2: Tank Volume Calculator -->
+      <section id="view-calibration" class="app-view">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Tank Calibration</span>
+            <button type="button" id="calibSyncBtn" class="btn-sync-emerald">↻ Sync Data</button>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="calibTankSelect">Select Tank</label>
+            <select id="calibTankSelect" class="app-select"></select>
+          </div>
+
+          <div id="calibStatusText" class="calib-status-note">Checking local database...</div>
+        </div>
+
+        <div class="card">
+          <div style="display: flex; gap: 8px; align-items: flex-end;">
+            <div class="field-group" style="flex: 2;">
+              <label class="field-label" for="calibFlavorSelect">Flavor</label>
+              <select id="calibFlavorSelect" class="app-select" aria-label="Flavor">
+                <option value="CCE">CCE</option>
+                <option value="CCR">CCR</option>
+                <option value="CCZ">CCZ</option>
+                <option value="SPKL">SPKL</option>
+                <option value="RTO">RTO</option>
+                <option value="RTL">RTL</option>
+                <option value="RTS">RTS</option>
+                <option value="RTG">RTG</option>
+                <option value="RTLy">RTLy</option>
+                <option value="SP">SP</option>
+                <option value="SPZ">SPZ</option>
+                <option value="SPLemon">SPLemon</option>
+                <option value="AWRootbeer">AWRootbeer</option>
+                <option value="LiftBerrybolt">LiftBerrybolt</option>
+                <option value="LiftCitrusblast">LiftCitrusblast</option>
+              </select>
+            </div>
+            <div class="field-group" style="flex: 1;">
+              <label class="field-label" for="calibTypeSelect">Type</label>
+              <select id="calibTypeSelect" class="app-select" aria-label="Type">
+                <option value="FS">FS</option>
+                <option value="SS">SS</option>
+              </select>
+            </div>
+            <div class="field-group" style="flex: 1;">
+              <label class="field-label" for="calibUnitsInput">Units</label>
+              <input type="number" id="calibUnitsInput" class="app-input" inputmode="decimal" step="any" placeholder="0" />
+            </div>
+          </div>
+
+          <div class="input-grid">
+            <div class="field-group">
+              <label class="field-label" for="calibReadingInput">Tank Scada Volume</label>
+              <div class="input-with-unit">
+                <input type="text" inputmode="decimal" id="calibReadingInput" class="app-input measure-input" placeholder="0" />
+                <span class="unit-tag">L</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="calibEmptyVolInput">Empty Volume</label>
+              <div class="input-with-unit">
+                <input type="text" inputmode="decimal" id="calibEmptyVolInput" class="app-input measure-input" placeholder="0" readonly tabindex="-1" />
+                <span class="unit-tag">L</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="calibBrixInput">Brix Reading</label>
+              <div class="input-with-unit">
+                <input type="text" inputmode="decimal" id="calibBrixInput" class="app-input measure-input" placeholder="0.0" />
+                <span class="unit-tag">°Bx</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="calibDensityInput">Density</label>
+              <div class="input-with-unit">
+                <input type="text" inputmode="decimal" id="calibDensityInput" class="app-input measure-input" placeholder="1.0000" />
+                <span class="unit-tag">g/cm³</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" id="calibCalcBtn" class="btn-calculate">Calculate</button>
+          <button type="button" id="calibResetBtn" class="btn-reset">Reset</button>
+        </div>
+
+        <div class="results-card">
+          <div class="results-header">
+            <span class="results-title">Results</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Actual Volume:</span>
+            <span id="calibResNetVol" class="result-value">--</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Theo. Volume:</span>
+            <span id="calibResTheoVol" class="result-value">--</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Actual Weight:</span>
+            <span id="calibResActWeight" class="result-value">--</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Theo. Weight:</span>
+            <span id="calibResTheoWeight" class="result-value">--</span>
+          </div>
+          <div class="result-row highlight" id="calibVarianceRow">
+            <span class="result-label">Excess / Short:</span>
+            <span id="calibResVariance" class="result-value">--</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 3: GAS VOLUME -->
+      <section id="view-gas-volume" class="app-view">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">CONSTANTS</span>
+          </div>
+          <div class="input-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="gasDensityConst">Density of CO₂</label>
+              <div class="input-with-unit">
+                <input type="text" id="gasDensityConst" class="app-input" value="1.98" readonly tabindex="-1" />
+                <span class="unit-tag">kg/m³</span>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="gasUnitConst">Unit Conversion</label>
+              <div class="input-with-unit">
+                <input type="text" id="gasUnitConst" class="app-input" value="1000" readonly tabindex="-1" />
+                <span class="unit-tag">L/m³</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">PARAMETERS</span>
+          </div>
+          <div class="input-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="gasTargetGv">Target GV</label>
+              <div class="input-with-unit">
+                <input type="number" id="gasTargetGv" class="app-input" inputmode="decimal" step="any" placeholder="0.00" />
+                <span class="unit-tag">vol</span>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="gasTolerance">Tolerance per Line</label>
+              <div class="input-with-unit">
+                <input type="number" id="gasTolerance" class="app-input" inputmode="decimal" step="any" placeholder="0.00" />
+                <span class="unit-tag">kg</span>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="gasVolHigh">Volume @ High Lvl</label>
+              <div class="input-with-unit">
+                <input type="text" id="gasVolHigh" class="app-input" inputmode="decimal" placeholder="0" />
+                <span class="unit-tag">L</span>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="gasPreDrain">CO₂ Cons. (Pre Drain)</label>
+              <div class="input-with-unit">
+                <input type="number" id="gasPreDrain" class="app-input" inputmode="decimal" step="any" placeholder="0.00" />
+                <span class="unit-tag">kgs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" id="gasCalcBtn" class="btn-calculate">Calculate</button>
+          <button type="button" id="gasResetBtn" class="btn-reset">Reset</button>
+        </div>
+
+        <div class="results-card">
+          <div class="results-header">
+            <span class="results-title">RESULTS</span>
+          </div>
+          <div class="result-row highlight">
+            <span class="result-label">CO₂ Consumption @ Start-Up:</span>
+            <span id="gasResStartUp" class="result-value">--</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 4: CONTINEW CORRECTION -->
+      <section id="view-continew" class="app-view">
+        <div class="continew-tabs">
+          <button type="button" class="continew-tab-btn active" data-line="P1">Part 1<br><small>Assay</small></button>
+          <button type="button" class="continew-tab-btn" data-line="P2">Part 2<br><small>Color</small></button>
+          <button type="button" class="continew-tab-btn" data-line="SYRUP">FS Brix</button>
+        </div>
+
+        <!-- SEPARATE EDITABLE LINE SETPOINTS CARD -->
+        <div class="card" id="continew-setpoints-card">
+          <div class="card-header">
+            <span class="card-title">Setpoints</span>
+            <div class="header-actions">
+              <span class="save-status" id="continewSpSaveStatus">✓</span>
+              <button type="button" class="btn-save-sm" id="continewSaveSpBtn">Save</button>
+            </div>
+          </div>
+
+          <div class="correction-grid">
+            <div class="field-group" data-sp-line="P1">
+              <label for="spT760P1" class="field-label">T760 Part 1</label>
+              <div class="input-with-unit">
+                <input type="number" id="spT760P1" class="app-input continew-sp-input" inputmode="decimal" step="any" value="0" placeholder="0" />
+                <span class="unit-tag continew-sp-unit">kg/h</span>
+              </div>
+            </div>
+
+            <div class="field-group" data-sp-line="P2">
+              <label for="spT770P2" class="field-label">T770 Part 2</label>
+              <div class="input-with-unit">
+                <input type="number" id="spT770P2" class="app-input continew-sp-input" inputmode="decimal" step="any" value="0" placeholder="0" />
+                <span class="unit-tag continew-sp-unit">kg/h</span>
+              </div>
+            </div>
+
+            <div class="field-group" data-sp-line="SYRUP">
+              <label for="spT720SS" class="field-label">T720 SS</label>
+              <div class="input-with-unit">
+                <input type="number" id="spT720SS" class="app-input continew-sp-input" inputmode="decimal" step="any" value="0" placeholder="0" />
+                <span class="unit-tag continew-sp-unit">kg/h</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- UNIFIED LINE INPUT CARD (Part 1 / Part 2 / FS Brix) -->
+        <div class="card" id="continew-panel-active">
+          <div class="card-header">
+            <span class="card-title" id="continew-active-title">T760 Part 1 • Assay</span>
+            <span class="spec-pill" id="continew-active-spec">Target: 100.00%</span>
+          </div>
+          <div class="input-grid">
+            <div class="field-group">
+              <label class="field-label" for="continew-cur-corr">Correction</label>
+              <div class="input-with-unit">
+                <input type="number" id="continew-cur-corr" class="app-input measure-input" step="0.01" inputmode="decimal" value="0" placeholder="0" />
+                <span class="unit-tag">%</span>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="continew-qa-val" id="continew-qa-label">FS Assay</label>
+              <div class="input-with-unit">
+                <input type="number" id="continew-qa-val" class="app-input measure-input" step="0.01" inputmode="decimal" value="0" placeholder="0" />
+                <span class="unit-tag" id="continew-qa-unit">%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-row">
+          <button type="button" class="btn-calculate" id="continew-calc-btn">Calculate</button>
+          <button type="button" class="btn-reset" id="continew-reset-btn">Reset</button>
+        </div>
+
+        <!-- Result Card -->
+        <div class="results-card">
+          <div class="results-header">
+            <span class="results-title">RESULTS</span>
+            <button type="button" class="btn-copy" id="continew-copy-btn">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="continew-copy-text">Copy Chat</span>
+            </button>
+          </div>
+          <div class="result-row highlight ok">
+            <span class="result-label" id="continew-res-status">New Correction Value</span>
+            <span class="result-value" id="continew-res-new-corr">--</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Correction Adjustment:</span>
+            <span class="result-value" id="continew-res-delta">--</span>
+          </div>
+          <div class="continew-lag-note hidden" id="continew-lag-note">
+            Adjust once on Scada Continew Correction - wait for FST to reach &gt;14k before re-sampling.
+          </div>
+        </div>
+
+        <!-- Shift Adjustment Log -->
+        <div class="card continew-log-card">
+          <div class="card-header">
+            <span class="card-title">Shift Adjustment Log</span>
+            <button type="button" id="continew-clear-log" class="btn-sync-sm" style="padding: 3px 9px; font-size: 11px;">Clear</button>
+          </div>
+          <div class="continew-history-list" id="continew-history-list"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Edit CIP Start Modal -->
+  <div class="cip-modal-backdrop" id="cipModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="cipModalTitle">
+    <div class="cip-modal">
+      <div class="cip-modal-title" id="cipModalTitle">Edit CIP Start Time</div>
+      <div class="cip-modal-fields">
+        <div class="field-group">
+          <label for="cipDateInput" class="field-label">Date</label>
+          <input type="date" id="cipDateInput" class="cip-picker-input" aria-label="CIP Start Date" />
+        </div>
+        <div class="field-group">
+          <label for="cipHourBtn" class="field-label">Time</label>
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <div class="wheel-picker-wrap">
+              <button type="button" id="cipHourBtn" class="cip-picker-input wheel-trigger" aria-label="Hour" aria-expanded="false">01</button>
+              <div id="cipHourMenu" class="wheel-menu" role="listbox" aria-label="Hour options"></div>
+            </div>
+            <div class="wheel-picker-wrap">
+              <button type="button" id="cipMinuteBtn" class="cip-picker-input wheel-trigger" aria-label="Minute" aria-expanded="false">00</button>
+              <div id="cipMinuteMenu" class="wheel-menu" role="listbox" aria-label="Minute options"></div>
+            </div>
+            <div class="wheel-picker-wrap">
+              <button type="button" id="cipAmPmBtn" class="cip-picker-input wheel-trigger" aria-label="AM or PM" aria-expanded="false">AM</button>
+              <div id="cipAmPmMenu" class="wheel-menu" role="listbox" aria-label="AM or PM options"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cip-modal-actions">
+        <button type="button" class="btn-modal-cancel" id="cancelCipModalBtn">Cancel</button>
+        <button type="button" class="btn-modal-ok" id="confirmCipModalBtn">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 1: TETRA PROCESS SCRIPT -->
+  <script>
+    (function () {
+      const CIP_HOURS_BY_TANK_FLAVOR = {
+        "T451":   { MMFO: 48, MMFA: 48, MMFM: 31, MMFP: 48 },
+        "LINE 9": { MMFO: 60, MMFA: 60, MMFM: 60, MMFP: 60 },
+        "T702A":  { MMFO: 48, MMFA: 48, MMFM: 34, MMFP: 43 },
+        "T702B":  { MMFO: 48, MMFA: 48, MMFM: 48, MMFP: 41 },
+        "T702C":  { MMFO: 48, MMFA: 48, MMFM: 33, MMFP: 32 }
+      };
+
+      const STORAGE_KEY = "tetra_process_cip_records_v2";
+      const PRESET_STORAGE_KEY = "tetra_process_empty_presets";
+      const INPUTS_STORAGE_KEY = "tetra_process_inputs_v1";
+      const SELECTION_STORAGE_KEY = "tetra_process_selection_v1";
+      const RESULTS_STORAGE_KEY = "tetra_process_results_v1";
+
+      const corrInputs = {
+        T702A: document.getElementById("corrT702A"),
+        T702B: document.getElementById("corrT702B"),
+        T702C: document.getElementById("corrT702C")
+      };
+      const saveCorrBtn = document.getElementById("saveCorrBtn");
+      const corrSaveStatus = document.getElementById("corrSaveStatus");
+
+      const tankSelect = document.getElementById("tankSelect");
+      const editCipBtn = document.getElementById("editCipBtn");
+      const cipModalBackdrop = document.getElementById("cipModalBackdrop");
+      const cipDateInput = document.getElementById("cipDateInput");
+      const cipHourBtn = document.getElementById("cipHourBtn");
+      const cipHourMenu = document.getElementById("cipHourMenu");
+      const cipMinuteBtn = document.getElementById("cipMinuteBtn");
+      const cipMinuteMenu = document.getElementById("cipMinuteMenu");
+      const cipAmPmBtn = document.getElementById("cipAmPmBtn");
+      const cipAmPmMenu = document.getElementById("cipAmPmMenu");
+
+      let selectedHour = 1;
+      let selectedMinute = 0;
+      let selectedAmPm = "AM";
+
+      function createWheelPicker(btnEl, menuEl, values, getInitialValue, onSelectValue, formatValue = (v) => String(v).padStart(2, "0")) {
+        menuEl.innerHTML = "";
+        const optionButtons = new Map();
+
+        values.forEach((val) => {
+          const label = formatValue(val);
+          const opt = document.createElement("button");
+          opt.type = "button";
+          opt.className = "wheel-option";
+          opt.setAttribute("role", "option");
+          opt.dataset.value = String(val);
+          opt.textContent = label;
+          opt.addEventListener("click", (e) => {
+            e.stopPropagation();
+            onSelectValue(val);
+            btnEl.textContent = label;
+            syncSelection(val);
+            closeMenu();
+          });
+          menuEl.appendChild(opt);
+          optionButtons.set(val, opt);
+        });
+
+        function syncSelection(val) {
+          optionButtons.forEach((optBtn, optVal) => {
+            const isSelected = optVal === val;
+            optBtn.classList.toggle("selected", isSelected);
+            optBtn.setAttribute("aria-selected", String(isSelected));
+          });
+        }
+
+        function positionMenu() {
+          const rect = btnEl.getBoundingClientRect();
+          const menuWidth = Math.max(rect.width, 64);
+          const menuHeight = Math.min(180, menuEl.scrollHeight || 180);
+          const viewportW = window.innerWidth;
+          const viewportH = window.innerHeight;
+
+          let left = rect.left;
+          if (left + menuWidth > viewportW - 10) left = viewportW - menuWidth - 10;
+          if (left < 10) left = 10;
+
+          let top = rect.bottom + 6;
+          if (top + menuHeight > viewportH - 12) top = Math.max(12, rect.top - menuHeight - 6);
+
+          menuEl.style.width = `${menuWidth}px`;
+          menuEl.style.left = `${left}px`;
+          menuEl.style.top = `${top}px`;
+        }
+
+        function openMenu() {
+          closeAllMenus(menuEl);
+          const currentVal = getInitialValue();
+          btnEl.textContent = formatValue(currentVal);
+          syncSelection(currentVal);
+          menuEl.classList.add("open");
+          btnEl.setAttribute("aria-expanded", "true");
+          positionMenu();
+
+          const activeOpt = optionButtons.get(currentVal);
+          if (activeOpt) activeOpt.scrollIntoView({ block: "center" });
+        }
+
+        function closeMenu() {
+          menuEl.classList.remove("open");
+          btnEl.setAttribute("aria-expanded", "false");
+        }
+
+        btnEl.addEventListener("click", (e) => {
+          e.stopPropagation();
+          menuEl.classList.contains("open") ? closeMenu() : openMenu();
+        });
+
+        return {
+          setValue(val) {
+            btnEl.textContent = formatValue(val);
+            syncSelection(val);
+          },
+          closeMenu,
+          reposition: positionMenu,
+          isOpen: () => menuEl.classList.contains("open"),
+          menuEl
+        };
+      }
+
+      const hourPicker = createWheelPicker(cipHourBtn, cipHourMenu, Array.from({ length: 12 }, (_, i) => i + 1), () => selectedHour, (val) => { selectedHour = val; });
+      const minutePicker = createWheelPicker(cipMinuteBtn, cipMinuteMenu, Array.from({ length: 60 }, (_, i) => i), () => selectedMinute, (val) => { selectedMinute = val; });
+      const amPmPicker = createWheelPicker(cipAmPmBtn, cipAmPmMenu, ["AM", "PM"], () => selectedAmPm, (val) => { selectedAmPm = val; }, (val) => String(val));
+
+      function closeAllMenus(exceptMenu = null) {
+        [hourPicker, minutePicker, amPmPicker].forEach((picker) => {
+          if (exceptMenu && picker.isOpen() && exceptMenu === picker.menuEl) return;
+          picker.closeMenu();
+        });
+      }
+
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".wheel-menu") && !e.target.closest(".wheel-trigger")) closeAllMenus();
+      });
+
+      window.addEventListener("resize", () => {
+        [hourPicker, minutePicker, amPmPicker].forEach((picker) => {
+          if (picker.isOpen()) picker.reposition();
+        });
+      });
+
+      const cancelCipModalBtn = document.getElementById("cancelCipModalBtn");
+      const confirmCipModalBtn = document.getElementById("confirmCipModalBtn");
+      const cipBadge = document.getElementById("cipBadge");
+      const cipIcon = document.getElementById("cipIcon");
+      const cipText = document.getElementById("cipText");
+
+      const flavorSelect = document.getElementById("flavorSelect");
+      const grossVolInput = document.getElementById("grossVol");
+      const emptyVolInput = document.getElementById("emptyVol");
+      const brixInput = document.getElementById("brixVal");
+      const densityInput = document.getElementById("densityVal");
+
+      const calcBtn = document.getElementById("calcBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const copyBtn = document.getElementById("copyBtn");
+      const copyBtnText = document.getElementById("copyBtnText");
+
+      const resNetVol = document.getElementById("resNetVol");
+      const resActWeight = document.getElementById("resActWeight");
+      const resTheoWeight = document.getElementById("resTheoWeight");
+      const resVariance = document.getElementById("resVariance");
+      const varianceRow = document.getElementById("varianceRow");
+
+      function getCipDurationHours(tank, flavor) {
+        return CIP_HOURS_BY_TANK_FLAVOR[tank]?.[flavor] ?? 48;
+      }
+
+      function getCipRecords() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; }
+      }
+
+      function saveCipStartRecord(tank, startTimestamp) {
+        try {
+          const records = getCipRecords();
+          records[tank] = startTimestamp;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        } catch {}
+      }
+
+      function getEmptyPresets() {
+        try { return JSON.parse(localStorage.getItem(PRESET_STORAGE_KEY)) || {}; } catch { return {}; }
+      }
+
+      function loadEmptyPresets() {
+        const saved = getEmptyPresets();
+        Object.keys(corrInputs).forEach((tank) => {
+          const val = saved[tank];
+          corrInputs[tank].value = Number.isFinite(val) ? val : "";
+        });
+      }
+
+      function saveUserInputs() {
+        const tank = tankSelect.value;
+        if (tank === "T451" || tank === "LINE 9") return;
+        try {
+          localStorage.setItem(INPUTS_STORAGE_KEY, JSON.stringify({
+            gross: grossVolInput.value,
+            brix: brixInput.value,
+            density: densityInput.value
+          }));
+        } catch {}
+      }
+
+      function formatCommas(input) {
+        const raw = input.value.replace(/[^0-9.]/g, "");
+        const parts = raw.split(".");
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        input.value = parts.length > 1 ? parts[0] + "." + parts[1] : parts[0];
+      }
+
+      function loadUserInputs() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(INPUTS_STORAGE_KEY)) || {};
+          grossVolInput.value = saved.gross ?? "";
+          if (grossVolInput.value) formatCommas(grossVolInput);
+          brixInput.value = saved.brix ?? "";
+          densityInput.value = saved.density ?? "";
+        } catch {
+          grossVolInput.value = "";
+          brixInput.value = "";
+          densityInput.value = "";
+        }
+      }
+
+      function saveSelections() {
+        try {
+          localStorage.setItem(SELECTION_STORAGE_KEY, JSON.stringify({
+            tank: tankSelect.value,
+            flavor: flavorSelect.value
+          }));
+        } catch {}
+      }
+
+      function loadSelections() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(SELECTION_STORAGE_KEY)) || {};
+          if (saved.tank && Array.from(tankSelect.options).some((o) => o.value === saved.tank)) {
+            tankSelect.value = saved.tank;
+          }
+          if (saved.flavor && Array.from(flavorSelect.options).some((o) => o.value === saved.flavor)) {
+            flavorSelect.value = saved.flavor;
+          }
+        } catch {}
+      }
+
+      function saveResults() {
+        try {
+          localStorage.setItem(RESULTS_STORAGE_KEY, JSON.stringify({
+            netVol: resNetVol.textContent,
+            actWeight: resActWeight.textContent,
+            theoWeight: resTheoWeight.textContent,
+            variance: resVariance.textContent,
+            isOk: varianceRow.classList.contains("ok")
+          }));
+        } catch {}
+      }
+
+      function loadResults() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(RESULTS_STORAGE_KEY));
+          if (!saved) { clearResultsDisplay(); return; }
+          resNetVol.textContent = saved.netVol ?? "--";
+          resNetVol.classList.remove("error-text");
+          resActWeight.textContent = saved.actWeight ?? "--";
+          resTheoWeight.textContent = saved.theoWeight ?? "--";
+          resVariance.textContent = saved.variance ?? "--";
+          varianceRow.classList.toggle("ok", Boolean(saved.isOk));
+        } catch { clearResultsDisplay(); }
+      }
+
+      function clearSavedResults() {
+        try { localStorage.removeItem(RESULTS_STORAGE_KEY); } catch {}
+      }
+
+      function clearResultsDisplay() {
+        resNetVol.textContent = "--";
+        resNetVol.classList.remove("error-text");
+        resActWeight.textContent = "--";
+        resTheoWeight.textContent = "--";
+        resVariance.textContent = "--";
+        varianceRow.classList.remove("ok");
+      }
+
+      function applyTankPreset() {
+        const tank = tankSelect.value;
+        document.querySelectorAll("[data-corr-tank]").forEach((group) => {
+          group.classList.toggle("active-tank", group.getAttribute("data-corr-tank") === tank);
+        });
+
+        if (tank === "T451" || tank === "LINE 9") {
+          emptyVolInput.value = "NA";
+          grossVolInput.value = "NA";
+          brixInput.value = "NA";
+          densityInput.value = "NA";
+          grossVolInput.readOnly = true;
+          brixInput.readOnly = true;
+          densityInput.readOnly = true;
+          clearResultsDisplay();
+          return;
+        }
+
+        grossVolInput.readOnly = false;
+        brixInput.readOnly = false;
+        densityInput.readOnly = false;
+        loadUserInputs();
+
+        const saved = getEmptyPresets();
+        emptyVolInput.value = Number.isFinite(saved[tank]) ? saved[tank] : "";
+      }
+
+      saveCorrBtn.addEventListener("click", () => {
+        const updated = {};
+        Object.keys(corrInputs).forEach((tank) => {
+          const parsed = parseFloat(corrInputs[tank].value);
+          if (Number.isFinite(parsed)) updated[tank] = parsed;
+        });
+        try { localStorage.setItem(PRESET_STORAGE_KEY, JSON.stringify(updated)); } catch {}
+        applyTankPreset();
+        corrSaveStatus.classList.add("visible");
+        setTimeout(() => corrSaveStatus.classList.remove("visible"), 1800);
+      });
+
+      function formatShortDate(dateObj) {
+        const mm = String(dateObj.getMonth() + 1).padStart(2, "0");
+        const dd = String(dateObj.getDate()).padStart(2, "0");
+        const yy = String(dateObj.getFullYear()).slice(-2);
+        const hh = String(dateObj.getHours()).padStart(2, "0");
+        const min = String(dateObj.getMinutes()).padStart(2, "0");
+        return `${mm}/${dd}/${yy} ${hh}:${min}`;
+      }
+
+      function toDateInputValue(dateObj) {
+        const yyyy = dateObj.getFullYear();
+        const mm = String(dateObj.getMonth() + 1).padStart(2, "0");
+        const dd = String(dateObj.getDate()).padStart(2, "0");
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function updateCipDisplay() {
+        const tank = tankSelect.value;
+        const flavor = flavorSelect.value;
+        const records = getCipRecords();
+        const startMs = records[tank];
+
+        if (!startMs) {
+          cipBadge.classList.add("expired");
+          cipIcon.textContent = "!";
+          cipText.textContent = `${tank} CIP Not Logged`;
+          return;
+        }
+
+        const durationHours = getCipDurationHours(tank, flavor);
+        const expiryMs = startMs + durationHours * 60 * 60 * 1000;
+        const now = Date.now();
+        const formatted = formatShortDate(new Date(expiryMs));
+
+        if (now > expiryMs) {
+          cipBadge.classList.add("expired");
+          cipIcon.textContent = "!";
+          cipText.textContent = `Expired: ${formatted}`;
+        } else {
+          cipBadge.classList.remove("expired");
+          cipIcon.textContent = "✓";
+          cipText.textContent = `Valid (${durationHours}h) until ${formatted}`;
+        }
+      }
+
+      function logCipFromStart(startDate) {
+        saveCipStartRecord(tankSelect.value, startDate.getTime());
+        updateCipDisplay();
+      }
+
+      editCipBtn.addEventListener("click", () => {
+        closeAllMenus();
+        const savedStart = getCipRecords()[tankSelect.value];
+        const baseDate = savedStart ? new Date(savedStart) : new Date();
+        cipDateInput.value = toDateInputValue(baseDate);
+        const h24 = baseDate.getHours();
+        selectedAmPm = h24 >= 12 ? "PM" : "AM";
+        selectedHour = h24 % 12 || 12;
+        selectedMinute = baseDate.getMinutes();
+        hourPicker.setValue(selectedHour);
+        minutePicker.setValue(selectedMinute);
+        amPmPicker.setValue(selectedAmPm);
+        cipModalBackdrop.classList.add("open");
+      });
+
+      cancelCipModalBtn.addEventListener("click", () => {
+        closeAllMenus();
+        cipModalBackdrop.classList.remove("open");
+      });
+
+      cipModalBackdrop.addEventListener("click", (e) => {
+        if (e.target === cipModalBackdrop) {
+          closeAllMenus();
+          cipModalBackdrop.classList.remove("open");
+        }
+      });
+
+      confirmCipModalBtn.addEventListener("click", () => {
+        if (!cipDateInput.value) return;
+        closeAllMenus();
+        let h24 = parseInt(selectedHour, 10) % 12;
+        if (selectedAmPm === "PM") h24 += 12;
+        const hh = String(h24).padStart(2, "0");
+        const mm = String(selectedMinute).padStart(2, "0");
+        const chosenDate = new Date(`${cipDateInput.value}T${hh}:${mm}`);
+        if (!isNaN(chosenDate.getTime())) {
+          logCipFromStart(chosenDate);
+          cipModalBackdrop.classList.remove("open");
+        }
+      });
+
+      tankSelect.addEventListener("change", () => {
+        saveSelections();
+        updateCipDisplay();
+        applyTankPreset();
+        clearResultsDisplay();
+        clearSavedResults();
+      });
+
+      flavorSelect.addEventListener("change", () => {
+        saveSelections();
+        updateCipDisplay();
+        clearResultsDisplay();
+        clearSavedResults();
+      });
+
+      function calculateBatch() {
+        const tank = tankSelect.value;
+        if (tank === "T451" || tank === "LINE 9") {
+          clearResultsDisplay();
+          return;
+        }
+
+        if (
+          grossVolInput.value.trim() === "" ||
+          brixInput.value.trim() === "" ||
+          densityInput.value.trim() === ""
+        ) {
+          clearResultsDisplay();
+          return;
+        }
+
+        const gross = parseFloat(grossVolInput.value.replace(/,/g, "")) || 0;
+        const empty = parseFloat(emptyVolInput.value) || 0;
+        const brix = parseFloat(brixInput.value) || 0;
+        const density = parseFloat(densityInput.value) || 0;
+
+        const selectedOption = flavorSelect.options[flavorSelect.selectedIndex];
+        const theoWeight = parseFloat(selectedOption.getAttribute("data-theo")) || 0;
+
+        const netVolume = Math.max(0, gross - empty);
+        const actualWeight = netVolume * density * (brix / 100);
+        const variance = actualWeight - theoWeight;
+
+        resTheoWeight.textContent = `${theoWeight.toFixed(2)} kg`;
+        resNetVol.textContent = `${netVolume.toFixed(2)} L`;
+        resNetVol.classList.remove("error-text");
+        resActWeight.textContent = `${actualWeight.toFixed(2)} kg`;
+
+        const sign = variance > 0 ? "+" : "";
+        resVariance.textContent = `${sign}${variance.toFixed(2)} kg`;
+        varianceRow.classList.toggle("ok", Math.abs(variance) <= 10);
+
+        saveUserInputs();
+        saveResults();
+      }
+
+      calcBtn.addEventListener("click", calculateBatch);
+      grossVolInput.addEventListener("input", () => formatCommas(grossVolInput));
+      [grossVolInput, brixInput, densityInput].forEach((input) => {
+        input.addEventListener("input", saveUserInputs);
+      });
+
+      resetBtn.addEventListener("click", () => {
+        try {
+          localStorage.removeItem(INPUTS_STORAGE_KEY);
+          localStorage.removeItem(RESULTS_STORAGE_KEY);
+        } catch {}
+        grossVolInput.value = "";
+        brixInput.value = "";
+        densityInput.value = "";
+        applyTankPreset();
+        clearResultsDisplay();
+      });
+
+      copyBtn.addEventListener("click", () => {
+        const summary = [
+          `Tetra Process — ${tankSelect.value} (${flavorSelect.value})`,
+          `${cipText.textContent}`,
+          `Actual Volume: ${resNetVol.textContent}`,
+          `Actual Weight: ${resActWeight.textContent}`,
+          `Theo Weight: ${resTheoWeight.textContent}`,
+          `Excess / Short: ${resVariance.textContent}`
+        ].join("\n");
+
+        const tempArea = document.createElement("textarea");
+        tempArea.value = summary;
+        tempArea.style.position = "fixed";
+        tempArea.style.opacity = "0";
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempArea);
+        copyBtnText.textContent = "Copied!";
+
+        setTimeout(() => {
+          copyBtnText.textContent = "Copy Summary";
+        }, 1800);
+      });
+
+      loadSelections();
+      loadEmptyPresets();
+      applyTankPreset();
+      updateCipDisplay();
+      loadResults();
+    })();
+  </script>
+
+  <!-- MODULE SWITCHER SCRIPT -->
+  <script>
+    (function () {
+      const STORAGE_KEY = "active_module_view";
+      const container = document.getElementById("tetraAppContainer");
+      const switchBtn = document.getElementById("moduleSwitchBtn");
+      const menu = document.getElementById("moduleMenu");
+      const titleEl = document.getElementById("activeModuleTitle");
+      const options = document.querySelectorAll(".module-option");
+      const views = document.querySelectorAll(".app-view");
+
+      function saveLastView(targetId) {
+        try { localStorage.setItem(STORAGE_KEY, targetId); } catch {}
+        try { history.replaceState(null, "", `#${targetId}`); } catch {}
+      }
+
+      function getLastView() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) return saved;
+        } catch {}
+        const hashId = window.location.hash.replace(/^#/, "");
+        return hashId || null;
+      }
+
+      function replayCardEntrance(viewEl) {
+        if (!viewEl) return;
+        if (container) container.classList.remove("is-entering");
+        viewEl.classList.remove("is-switching");
+        void viewEl.offsetWidth;
+        viewEl.classList.add("is-switching");
+      }
+
+      function openView(targetId, label, persist = true) {
+        views.forEach((v) => {
+          const isActive = v.id === targetId;
+          v.classList.toggle("active", isActive);
+          if (isActive && persist) replayCardEntrance(v);
+        });
+        options.forEach((opt) => opt.classList.toggle("active", opt.dataset.target === targetId));
+        titleEl.textContent = label.trim();
+        menu.classList.remove("open");
+        switchBtn.setAttribute("aria-expanded", "false");
+        if (persist) saveLastView(targetId);
+      }
+
+      function restoreSavedView() {
+        const savedView = getLastView();
+        if (!savedView) return;
+        const savedOpt = Array.from(options).find((o) => o.dataset.target === savedView);
+        if (savedOpt) {
+          openView(savedOpt.dataset.target, savedOpt.textContent, false);
+        }
+      }
+
+      switchBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = menu.classList.toggle("open");
+        switchBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      options.forEach((opt) => {
+        opt.addEventListener("click", () => {
+          openView(opt.dataset.target, opt.textContent, true);
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".module-switcher")) {
+          menu.classList.remove("open");
+          switchBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      restoreSavedView();
+      window.addEventListener("pageshow", restoreSavedView);
+    })();
+  </script>
+
+  <!-- MODULE 2: TANK VOLUME CALIBRATION SCRIPT -->
+  <script>
+    (function () {
+      const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1pqPeunbVrxeV0ilKYQMvGHXk6V7hI4afoDGgdQ-IbnU/export?format=csv";
+
+      const DEFAULT_CSV = `Tank,IdealOutput,Correction
+T500,0,-39
+T500,4500,-39
+T500,9000,-78
+T500,13500,-117
+T500,18000,-156
+T510,0,-31
+T510,4500,-32
+T510,9000,-63
+T510,13500,-97
+T510,18000,-126
+T520,0,-36
+T520,4500,-38
+T520,9000,-74
+T520,13500,-113
+T520,18000,-252
+T530,0,-3
+T530,4500,-24
+T530,9000,-24
+T530,13500,-24
+T530,18000,-25
+T540,0,0
+T540,4500,0
+T540,9000,0
+T540,13500,0
+T540,18000,0
+T550,0,-40
+T550,4500,-40
+T550,9000,-79
+T550,13500,-118
+T550,18000,-154
+T560,0,-55
+T560,8500,-55
+T560,17000,-54
+T560,25500,-54
+T560,34000,-56
+T570,0,0
+T570,8500,0
+T570,17000,0
+T570,25500,0
+T570,34000,0
+T580,0,-71
+T580,8500,-71
+T580,17000,-73
+T580,25500,-72
+T580,34000,-72
+T590,0,0
+T590,8500,0
+T590,17000,0
+T590,25500,0
+T590,34000,0
+T595,0,0
+T595,8500,0
+T595,17000,0
+T595,25500,0
+T595,34000,0`;
+
+      const FLAVOR_TYPE_DATA = {
+        CCE:             { ss: 142.26, fs: 300 },
+        CCR:             { ss: 203.23, fs: 300 },
+        CCZ:             { ss: 0,      fs: 304.69 },
+        SPKL:            { ss: 125,    fs: 312.61 },
+        RTO:             { ss: 104.4,  fs: 332.87 },
+        RTL:             { ss: 110,    fs: 312.59 },
+        RTS:             { ss: 92,     fs: 399.64 },
+        RTG:             { ss: 92,     fs: 370.45 },
+        RTLy:            { ss: 93,     fs: 370.44 },
+        SP:              { ss: 98,     fs: 312.57 },
+        SPZ:             { ss: 0,      fs: 312.5 },
+        SPLemon:         { ss: 130,    fs: 370.51 },
+        AWRootbeer:      { ss: 93,     fs: 400.06 },
+        LiftBerrybolt:   { ss: 110,    fs: 370.33 },
+        LiftCitrusblast: { ss: 110,    fs: 312.6 }
+      };
+
+      const CALIB_SEL_KEY = "calib_selection_v1";
+      const CALIB_INPUTS_KEY = "calib_inputs_v1";
+      const CALIB_RESULTS_KEY = "calib_results_v1";
+
+      const tankSelect = document.getElementById("calibTankSelect");
+      const flavorSelect = document.getElementById("calibFlavorSelect");
+      const typeSelect = document.getElementById("calibTypeSelect");
+      const unitsInput = document.getElementById("calibUnitsInput");
+      const readingInput = document.getElementById("calibReadingInput");
+      const emptyVolInput = document.getElementById("calibEmptyVolInput");
+      const densityInput = document.getElementById("calibDensityInput");
+      const brixInput = document.getElementById("calibBrixInput");
+      const statusText = document.getElementById("calibStatusText");
+      const calcBtn = document.getElementById("calibCalcBtn");
+      const resetBtn = document.getElementById("calibResetBtn");
+      const syncBtn = document.getElementById("calibSyncBtn");
+
+      const resNetVol = document.getElementById("calibResNetVol");
+      const resTheoVol = document.getElementById("calibResTheoVol");
+      const resActWeight = document.getElementById("calibResActWeight");
+      const resTheoWeight = document.getElementById("calibResTheoWeight");
+      const resVariance = document.getElementById("calibResVariance");
+      const varianceRow = document.getElementById("calibVarianceRow");
+
+      let calibrationData = {};
+
+      function formatNumber(num) {
+        return num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function formatCommas(input) {
+        const raw = input.value.replace(/[^0-9.]/g, "");
+        const parts = raw.split(".");
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        input.value = parts.length > 1 ? parts[0] + "." + parts[1] : parts[0];
+      }
+
+      function parseCSV(csvText) {
+        const lines = csvText.trim().split(/\r?\n/);
+        const data = {};
+        for (let i = 1; i < lines.length; i++) {
+          const [tank, ideal, corr] = lines[i].split(",").map((s) => s.trim());
+          if (!tank || isNaN(ideal) || isNaN(corr)) continue;
+          if (!data[tank]) data[tank] = [];
+          data[tank].push({ ideal: parseFloat(ideal), corr: parseFloat(corr) });
+        }
+        for (const tank in data) {
+          data[tank].sort((a, b) => a.ideal - b.ideal);
+        }
+        return data;
+      }
+
+      function canonicalData(data) {
+        const rows = [];
+        for (const tank of Object.keys(data).sort()) {
+          for (const p of data[tank]) rows.push(tank + "," + p.ideal + "," + p.corr);
+        }
+        return rows.join("\n");
+      }
+
+      async function fingerprint(data) {
+        try {
+          const bytes = new TextEncoder().encode(canonicalData(data));
+          const digest = await crypto.subtle.digest("SHA-256", bytes);
+          return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        } catch {
+          return canonicalData(data);
+        }
+      }
+
+      function populateDropdown() {
+        const prevTank = tankSelect.value;
+        tankSelect.innerHTML = "";
+        Object.keys(calibrationData).forEach((tank) => {
+          const opt = document.createElement("option");
+          opt.value = tank;
+          opt.textContent = tank;
+          tankSelect.appendChild(opt);
+        });
+        if (prevTank && calibrationData[prevTank]) tankSelect.value = prevTank;
+      }
+
+      function getInterpolatedCorrection(tank, idealVal) {
+        const points = calibrationData[tank];
+        if (!points || !points.length) return 0;
+        if (idealVal <= points[0].ideal) return points[0].corr;
+        if (idealVal >= points[points.length - 1].ideal) return points[points.length - 1].corr;
+
+        for (let i = 0; i < points.length - 1; i++) {
+          const p1 = points[i];
+          const p2 = points[i + 1];
+          if (idealVal >= p1.ideal && idealVal <= p2.ideal) {
+            if (p2.ideal === p1.ideal) return p1.corr;
+            const ratio = (idealVal - p1.ideal) / (p2.ideal - p1.ideal);
+            return p1.corr + ratio * (p2.corr - p1.corr);
+          }
+        }
+        return points[0].corr;
+      }
+
+      function updateEmptyVolume() {
+        const tank = tankSelect.value;
+        const gross = parseFloat(readingInput.value.replace(/,/g, ""));
+        if (!tank || !calibrationData[tank] || isNaN(gross)) {
+          const points = calibrationData[tank];
+          emptyVolInput.value = points && points.length ? points[0].corr.toFixed(2) : "0";
+          return;
+        }
+        const corr = getInterpolatedCorrection(tank, gross);
+        emptyVolInput.value = corr.toFixed(2);
+      }
+
+      function saveSelections() {
+        try {
+          localStorage.setItem(CALIB_SEL_KEY, JSON.stringify({
+            tank: tankSelect.value,
+            flavor: flavorSelect.value,
+            type: typeSelect.value
+          }));
+        } catch {}
+      }
+
+      function loadSelections() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(CALIB_SEL_KEY)) || {};
+          if (saved.tank && calibrationData[saved.tank]) tankSelect.value = saved.tank;
+          if (saved.flavor && FLAVOR_TYPE_DATA[saved.flavor]) flavorSelect.value = saved.flavor;
+          if (saved.type === "FS" || saved.type === "SS") typeSelect.value = saved.type;
+        } catch {}
+      }
+
+      function saveInputs() {
+        try {
+          localStorage.setItem(CALIB_INPUTS_KEY, JSON.stringify({
+            units: unitsInput.value,
+            reading: readingInput.value,
+            brix: brixInput.value,
+            density: densityInput.value
+          }));
+        } catch {}
+      }
+
+      function loadInputs() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(CALIB_INPUTS_KEY)) || {};
+          unitsInput.value = saved.units ?? "";
+          readingInput.value = saved.reading ?? "";
+          if (readingInput.value) formatCommas(readingInput);
+          brixInput.value = saved.brix ?? "";
+          densityInput.value = saved.density ?? "";
+        } catch {
+          unitsInput.value = "";
+          readingInput.value = "";
+          brixInput.value = "";
+          densityInput.value = "";
+        }
+      }
+
+      function clearResultsDisplay() {
+        resNetVol.textContent = "--";
+        resTheoVol.textContent = "--";
+        resActWeight.textContent = "--";
+        resTheoWeight.textContent = "--";
+        resVariance.textContent = "--";
+        varianceRow.classList.remove("ok");
+      }
+
+      function saveResults() {
+        try {
+          localStorage.setItem(CALIB_RESULTS_KEY, JSON.stringify({
+            netVol: resNetVol.textContent,
+            theoVol: resTheoVol.textContent,
+            actWeight: resActWeight.textContent,
+            theoWeight: resTheoWeight.textContent,
+            variance: resVariance.textContent,
+            isOk: varianceRow.classList.contains("ok")
+          }));
+        } catch {}
+      }
+
+      function loadResults() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(CALIB_RESULTS_KEY));
+          if (!saved) { clearResultsDisplay(); return; }
+          resNetVol.textContent = saved.netVol ?? "--";
+          resTheoVol.textContent = saved.theoVol ?? "--";
+          resActWeight.textContent = saved.actWeight ?? "--";
+          resTheoWeight.textContent = saved.theoWeight ?? "--";
+          resVariance.textContent = saved.variance ?? "--";
+          varianceRow.classList.toggle("ok", Boolean(saved.isOk));
+        } catch { clearResultsDisplay(); }
+      }
+
+      function clearSavedResults() {
+        try { localStorage.removeItem(CALIB_RESULTS_KEY); } catch {}
+      }
+
+      function formatSyncTimestamp(dateObj = new Date()) {
+        const mm = String(dateObj.getMonth() + 1).padStart(2, "0");
+        const dd = String(dateObj.getDate()).padStart(2, "0");
+        const yy = String(dateObj.getFullYear()).slice(-2);
+        const h24 = dateObj.getHours();
+        const ampm = h24 >= 12 ? "PM" : "AM";
+        const h12 = h24 % 12 || 12;
+        const min = String(dateObj.getMinutes()).padStart(2, "0");
+        return `${mm}/${dd}/${yy}, ${h12}:${min} ${ampm}`;
+      }
+
+      function loadLocalData() {
+        const savedCSV = localStorage.getItem("tank_csv_data") || DEFAULT_CSV;
+        const lastSync = localStorage.getItem("tank_last_sync") || "Built-in default data";
+        calibrationData = parseCSV(savedCSV);
+        populateDropdown();
+        loadSelections();
+        updateEmptyVolume();
+        statusText.textContent = `Offline ready, last sync (${lastSync})`;
+      }
+
+      async function syncData() {
+        if (!SHEET_CSV_URL.startsWith("http")) {
+          statusText.textContent = "Add your Google Sheet CSV link first.";
+          return;
+        }
+        statusText.textContent = "Syncing with cloud...";
+        try {
+          const response = await fetch(SHEET_CSV_URL + "&t=" + Date.now());
+          if (!response.ok) throw new Error("Network error");
+          const csvText = await response.text();
+          const incoming = parseCSV(csvText);
+          if (!Object.keys(incoming).length) throw new Error("Empty sheet");
+
+          const newFp = await fingerprint(incoming);
+          const prevFp = localStorage.getItem("tank_data_fp");
+          const syncTime = formatSyncTimestamp(new Date());
+
+          localStorage.setItem("tank_csv_data", csvText);
+          localStorage.setItem("tank_last_sync", syncTime);
+          localStorage.setItem("tank_data_fp", newFp);
+          loadLocalData();
+
+          if (prevFp && prevFp !== newFp) {
+            statusText.textContent = `Synced, Values updated (${syncTime})`;
+          } else {
+            statusText.textContent = `Synced (${syncTime})`;
+          }
+        } catch {
+          statusText.textContent = "Sync failed, using saved data.";
+        }
+      }
+
+      function calculate() {
+        if (
+          unitsInput.value.trim() === "" ||
+          readingInput.value.trim() === "" ||
+          brixInput.value.trim() === "" ||
+          densityInput.value.trim() === ""
+        ) {
+          clearResultsDisplay();
+          return;
+        }
+
+        const units = parseFloat(unitsInput.value) || 0;
+        const gross = parseFloat(readingInput.value.replace(/,/g, "")) || 0;
+        const empty = parseFloat(emptyVolInput.value) || 0;
+        const brix = parseFloat(brixInput.value) || 0;
+        const density = parseFloat(densityInput.value) || 0;
+
+        const flavorData = FLAVOR_TYPE_DATA[flavorSelect.value] || { ss: 0, fs: 0 };
+        const theoVol = flavorData.fs * units;
+        const theoWeight = flavorData.ss * units;
+
+        const netVol = Math.max(0, gross + empty);
+        const actWeight = netVol * density * (brix / 100);
+        const variance = actWeight - theoWeight;
+
+        resNetVol.textContent = `${formatNumber(netVol)} L`;
+        resTheoVol.textContent = `${formatNumber(theoVol)} L`;
+        resActWeight.textContent = `${formatNumber(actWeight)} kg`;
+        resTheoWeight.textContent = `${formatNumber(theoWeight)} kg`;
+
+        const sign = variance > 0 ? "+" : "";
+        resVariance.textContent = `${sign}${formatNumber(variance)} kg`;
+        varianceRow.classList.toggle("ok", Math.abs(variance) <= 10);
+
+        saveInputs();
+        saveResults();
+      }
+
+      function resetFields() {
+        try {
+          localStorage.removeItem(CALIB_INPUTS_KEY);
+          localStorage.removeItem(CALIB_RESULTS_KEY);
+        } catch {}
+        unitsInput.value = "";
+        readingInput.value = "";
+        densityInput.value = "";
+        brixInput.value = "";
+        updateEmptyVolume();
+        clearResultsDisplay();
+      }
+
+      tankSelect.addEventListener("change", () => {
+        saveSelections();
+        updateEmptyVolume();
+        clearResultsDisplay();
+        clearSavedResults();
+      });
+
+      [flavorSelect, typeSelect].forEach((sel) => {
+        sel.addEventListener("change", () => {
+          saveSelections();
+          clearResultsDisplay();
+          clearSavedResults();
+        });
+      });
+
+      readingInput.addEventListener("input", () => {
+        formatCommas(readingInput);
+        updateEmptyVolume();
+      });
+
+      [unitsInput, readingInput, brixInput, densityInput].forEach((input) => {
+        input.addEventListener("input", saveInputs);
+      });
+
+      calcBtn.addEventListener("click", calculate);
+      resetBtn.addEventListener("click", resetFields);
+      syncBtn.addEventListener("click", syncData);
+
+      loadLocalData();
+      loadInputs();
+      updateEmptyVolume();
+      loadResults();
+      syncData();
+    })();
+  </script>
+
+  <!-- CUSTOM DROPDOWN ENHANCER SCRIPT -->
+  <script>
+    (function () {
+      function closeAllSelects(exceptWrap) {
+        document.querySelectorAll(".custom-select-wrap").forEach((wrap) => {
+          if (wrap === exceptWrap) return;
+          wrap.querySelector(".custom-select-menu").classList.remove("open");
+          wrap.querySelector(".custom-select-trigger").classList.remove("open");
+          const card = wrap.closest(".card");
+          if (card) card.classList.remove("has-open-select");
+        });
+      }
+
+      function enhanceSelect(select) {
+        if (select.dataset.enhanced === "true") return;
+        select.dataset.enhanced = "true";
+        select.style.display = "none";
+
+        const wrap = document.createElement("div");
+        wrap.className = "custom-select-wrap";
+
+        const trigger = document.createElement("button");
+        trigger.type = "button";
+        trigger.className = "custom-select-trigger";
+
+        const labelSpan = document.createElement("span");
+        const arrowSpan = document.createElement("span");
+        arrowSpan.className = "custom-select-arrow";
+        arrowSpan.textContent = "▾";
+        trigger.append(labelSpan, arrowSpan);
+
+        const menu = document.createElement("div");
+        menu.className = "custom-select-menu";
+
+        wrap.append(trigger, menu);
+        select.parentNode.insertBefore(wrap, select.nextSibling);
+
+        function rebuildOptions() {
+          menu.innerHTML = "";
+          const selectedOpt = select.options[select.selectedIndex];
+          labelSpan.textContent = selectedOpt ? selectedOpt.textContent : "Select";
+
+          Array.from(select.options).forEach((opt) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "custom-select-option";
+            btn.textContent = opt.textContent;
+            if (opt.value === select.value) btn.classList.add("active");
+
+            btn.addEventListener("click", (e) => {
+              e.stopPropagation();
+              select.value = opt.value;
+              select.dispatchEvent(new Event("change", { bubbles: true }));
+              rebuildOptions();
+              closeAllSelects(null);
+            });
+
+            menu.appendChild(btn);
+          });
+        }
+
+        trigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const willOpen = !menu.classList.contains("open");
+          closeAllSelects(willOpen ? wrap : null);
+          menu.classList.toggle("open", willOpen);
+          trigger.classList.toggle("open", willOpen);
+          const card = wrap.closest(".card");
+          if (card) card.classList.toggle("has-open-select", willOpen);
+
+          if (willOpen) {
+            const activeBtn = menu.querySelector(".custom-select-option.active");
+            if (activeBtn) activeBtn.scrollIntoView({ block: "center" });
+          }
+        });
+
+        select.addEventListener("change", rebuildOptions);
+        new MutationObserver(rebuildOptions).observe(select, { childList: true });
+        rebuildOptions();
+      }
+
+      document.querySelectorAll("select.app-select").forEach(enhanceSelect);
+      document.addEventListener("click", () => closeAllSelects(null));
+    })();
+  </script>
+
+  <!-- MODULE 3: GAS VOLUME SCRIPT -->
+  <script>
+    (function () {
+      const GAS_INPUTS_KEY = "gas_volume_inputs_v1";
+      const GAS_RESULTS_KEY = "gas_volume_results_v1";
+
+      const densityConst = document.getElementById("gasDensityConst");
+      const unitConst = document.getElementById("gasUnitConst");
+      const targetGvInput = document.getElementById("gasTargetGv");
+      const toleranceInput = document.getElementById("gasTolerance");
+      const volHighInput = document.getElementById("gasVolHigh");
+      const preDrainInput = document.getElementById("gasPreDrain");
+
+      const calcBtn = document.getElementById("gasCalcBtn");
+      const resetBtn = document.getElementById("gasResetBtn");
+      const resStartUp = document.getElementById("gasResStartUp");
+
+      function formatCommas(input) {
+        const raw = input.value.replace(/[^0-9.]/g, "");
+        const parts = raw.split(".");
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        input.value = parts.length > 1 ? parts[0] + "." + parts[1] : parts[0];
+      }
+
+      function saveGasInputs() {
+        try {
+          localStorage.setItem(GAS_INPUTS_KEY, JSON.stringify({
+            targetGv: targetGvInput.value,
+            tolerance: toleranceInput.value,
+            volHigh: volHighInput.value,
+            preDrain: preDrainInput.value
+          }));
+        } catch {}
+      }
+
+      function loadGasInputs() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(GAS_INPUTS_KEY)) || {};
+          targetGvInput.value = saved.targetGv ?? "";
+          toleranceInput.value = saved.tolerance ?? "";
+          volHighInput.value = saved.volHigh ?? "";
+          if (volHighInput.value) formatCommas(volHighInput);
+          preDrainInput.value = saved.preDrain ?? "";
+        } catch {
+          targetGvInput.value = "";
+          toleranceInput.value = "";
+          volHighInput.value = "";
+          preDrainInput.value = "";
+        }
+      }
+
+      function saveGasResults() {
+        try { localStorage.setItem(GAS_RESULTS_KEY, resStartUp.textContent); } catch {}
+      }
+
+      function loadGasResults() {
+        try {
+          const saved = localStorage.getItem(GAS_RESULTS_KEY);
+          resStartUp.textContent = saved ? saved : "--";
+        } catch {
+          resStartUp.textContent = "--";
+        }
+      }
+
+      function calculateGasVolume() {
+        const density = parseFloat(densityConst.value) || 1.98;
+        const unitConv = parseFloat(unitConst.value) || 1000;
+        const targetGv = parseFloat(targetGvInput.value);
+        const tolerance = parseFloat(toleranceInput.value) || 0;
+        const volHigh = parseFloat(volHighInput.value.replace(/,/g, ""));
+        const preDrain = parseFloat(preDrainInput.value) || 0;
+
+        if (isNaN(targetGv) || isNaN(volHigh)) {
+          resStartUp.textContent = "Enter valid inputs";
+          return;
+        }
+
+        const startUpCo2 = ((density * targetGv) / unitConv) * volHigh + preDrain + tolerance;
+        resStartUp.textContent = `${startUpCo2.toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        })} kg`;
+
+        saveGasInputs();
+        saveGasResults();
+      }
+
+      function resetGasVolume() {
+        try {
+          localStorage.removeItem(GAS_INPUTS_KEY);
+          localStorage.removeItem(GAS_RESULTS_KEY);
+        } catch {}
+        targetGvInput.value = "";
+        toleranceInput.value = "";
+        volHighInput.value = "";
+        preDrainInput.value = "";
+        resStartUp.textContent = "--";
+      }
+
+      volHighInput.addEventListener("input", () => formatCommas(volHighInput));
+      [targetGvInput, toleranceInput, volHighInput, preDrainInput].forEach((input) => {
+        input.addEventListener("input", saveGasInputs);
+      });
+
+      calcBtn.addEventListener("click", calculateGasVolume);
+      resetBtn.addEventListener("click", resetGasVolume);
+
+      loadGasInputs();
+      loadGasResults();
+    })();
+  </script>
+
+  <!-- MODULE 4: CONTINEW CORRECTION SCRIPT -->
+  <script>
+    (function () {
+      const STORAGE_KEY = "miteco_corr_prod_v3";
+      const SETPOINTS_STORAGE_KEY = "miteco_line_setpoints_v1";
+      const TARGET_BRIX = 41.07;
+
+      const spInputs = {
+        P1: document.getElementById("spT760P1"),
+        P2: document.getElementById("spT770P2"),
+        SYRUP: document.getElementById("spT720SS")
+      };
+      const saveSpBtn = document.getElementById("continewSaveSpBtn");
+      const spSaveStatus = document.getElementById("continewSpSaveStatus");
+
+      const defaultState = {
+        activeLine: "P1",
+        P1: { curCorr: "0", qaPct: "0", lastRes: null },
+        P2: { curCorr: "0", qaPct: "0", lastRes: null },
+        SYRUP: { curCorr: "0", qaBrix: "0", lastRes: null },
+        history: []
+      };
+
+      let state = null;
+      try {
+        state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      } catch {}
+      if (!state) state = JSON.parse(JSON.stringify(defaultState));
+
+      const saveState = () => {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      };
+
+      function getSavedSetpoints() {
+        try {
+          return JSON.parse(localStorage.getItem(SETPOINTS_STORAGE_KEY)) || {};
+        } catch {
+          return {};
+        }
+      }
+
+      function loadSetpoints() {
+        const saved = getSavedSetpoints();
+        spInputs.P1.value = saved.P1 ?? "0";
+        spInputs.P2.value = saved.P2 ?? "0";
+        spInputs.SYRUP.value = saved.SYRUP ?? "0";
+      }
+
+      document.querySelectorAll("#view-continew input[type='number']").forEach((inp) => {
+        inp.addEventListener("focus", () => {
+          if (inp.value === "0") inp.value = "";
+        });
+        inp.addEventListener("blur", () => {
+          if (inp.value.trim() === "") inp.value = "0";
+        });
+      });
+
+      saveSpBtn.addEventListener("click", () => {
+        const updated = {
+          P1: spInputs.P1.value.trim() === "" ? "0" : spInputs.P1.value,
+          P2: spInputs.P2.value.trim() === "" ? "0" : spInputs.P2.value,
+          SYRUP: spInputs.SYRUP.value.trim() === "" ? "0" : spInputs.SYRUP.value
+        };
+        try {
+          localStorage.setItem(SETPOINTS_STORAGE_KEY, JSON.stringify(updated));
+        } catch {}
+        spSaveStatus.classList.add("visible");
+        setTimeout(() => spSaveStatus.classList.remove("visible"), 1800);
+      });
+
+      const tabs = document.querySelectorAll("#view-continew .continew-tab-btn");
+      const activeTitleEl = document.getElementById("continew-active-title");
+      const activeSpecEl = document.getElementById("continew-active-spec");
+      const curCorrInput = document.getElementById("continew-cur-corr");
+      const qaValInput = document.getElementById("continew-qa-val");
+      const qaLabelEl = document.getElementById("continew-qa-label");
+      const qaUnitEl = document.getElementById("continew-qa-unit");
+      const lagNote = document.getElementById("continew-lag-note");
+
+      function renderResult(res) {
+        const resCorrEl = document.getElementById("continew-res-new-corr");
+        const resStatusEl = document.getElementById("continew-res-status");
+        const resDeltaEl = document.getElementById("continew-res-delta");
+
+        resStatusEl.textContent = "New Correction Value";
+
+        if (!res) {
+          resCorrEl.textContent = "--";
+          resDeltaEl.textContent = "--";
+          lagNote.classList.add("hidden");
+          return;
+        }
+        resCorrEl.textContent = `${res.newCorr >= 0 ? "+" : ""}${res.newCorr.toFixed(2)}%`;
+        resDeltaEl.textContent = `${res.oldCorr.toFixed(2)}% ➔ ${res.newCorr.toFixed(2)}%`;
+        lagNote.classList.remove("hidden");
+      }
+
+      function renderHistory() {
+        const list = document.getElementById("continew-history-list");
+        if (!state.history.length) {
+          list.innerHTML = '<div style="color:#94a3b8;font-size:11.5px;text-align:center;padding:4px 0;">No adjustments logged yet</div>';
+          return;
+        }
+        list.innerHTML = state.history.map((h) => `
+          <div class="continew-history-item">
+            <div><strong>${h.lineLabel}</strong> • ${h.summary}</div>
+            <div class="time">${h.time}</div>
+          </div>
+        `).join("");
+      }
+
+      function addHistory(lineLabel, summary) {
+        const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        state.history.unshift({ lineLabel, summary, time });
+        if (state.history.length > 25) state.history.pop();
+      }
+
+      function renderLine(animate = false) {
+        tabs.forEach((t) => t.classList.toggle("active", t.dataset.line === state.activeLine));
+        document.querySelectorAll("[data-sp-line]").forEach((group) => {
+          group.classList.toggle("active-tank", group.getAttribute("data-sp-line") === state.activeLine);
+        });
+
+        if (state.activeLine === "SYRUP") {
+          const s = state.SYRUP;
+          activeTitleEl.textContent = "T720 SS • FS Brix";
+          activeSpecEl.textContent = "41.07 ± 0.20";
+          qaLabelEl.textContent = "FS Brix";
+          qaUnitEl.textContent = "°Bx";
+          curCorrInput.value = s.curCorr;
+          qaValInput.value = s.qaBrix;
+          renderResult(s.lastRes);
+        } else {
+          const isP1 = state.activeLine === "P1";
+          const p = state[state.activeLine];
+          activeTitleEl.textContent = isP1 ? "T760 Part 1 • Assay" : "T770 Part 2 • Color";
+          activeSpecEl.textContent = "Target: 100.00%";
+          qaLabelEl.textContent = isP1 ? "FS Assay" : "FS Color";
+          qaUnitEl.textContent = "%";
+          curCorrInput.value = p.curCorr;
+          qaValInput.value = p.qaPct;
+          renderResult(p.lastRes);
+        }
+        renderHistory();
+
+        if (animate) {
+          const container = document.getElementById("tetraAppContainer");
+          const continewView = document.getElementById("view-continew");
+          if (container) container.classList.remove("is-entering");
+          if (continewView) {
+            continewView.classList.remove("is-switching");
+            void continewView.offsetWidth;
+            continewView.classList.add("is-switching");
+          }
+        }
+      }
+
+      tabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (state.activeLine === btn.dataset.line) return;
+          state.activeLine = btn.dataset.line;
+          saveState();
+          renderLine(true);
+        });
+      });
+
+      document.getElementById("continew-calc-btn").addEventListener("click", () => {
+        const curCorr = parseFloat(curCorrInput.value) || 0;
+        const qaVal = parseFloat(qaValInput.value);
+
+        if (!qaVal || qaVal <= 0) return;
+
+        if (state.activeLine === "SYRUP") {
+          const newCorr = (((100 + curCorr) / qaVal) * TARGET_BRIX) - 100;
+          const delta = newCorr - curCorr;
+          const diff = qaVal - TARGET_BRIX;
+          const inSpec = Math.abs(diff) <= 0.20;
+          const status = inSpec
+            ? `IN SPEC (${diff >= 0 ? "+" : ""}${diff.toFixed(2)} Brix)`
+            : `OUT OF SPEC (${diff >= 0 ? "+" : ""}${diff.toFixed(2)} Brix vs ±0.20)`;
+
+          const res = {
+            oldCorr: curCorr,
+            newCorr,
+            delta,
+            status,
+            chatText: `SS (T720): ${curCorr.toFixed(2)}% ➔ ${newCorr.toFixed(2)}% (FS Brix: ${qaVal.toFixed(2)} / ${TARGET_BRIX.toFixed(2)})`
+          };
+
+          state.SYRUP = {
+            curCorr: String(curCorr),
+            qaBrix: String(qaVal),
+            lastRes: res
+          };
+          addHistory("SS (T720)", `${curCorr.toFixed(2)}% ➔ ${newCorr.toFixed(2)}% (${qaVal.toFixed(2)} Brix)`);
+          saveState();
+          renderResult(res);
+          renderHistory();
+        } else {
+          const line = state.activeLine;
+          const newCorr = (((100 + curCorr) / qaVal) * 100) - 100;
+          const delta = newCorr - curCorr;
+          const err = qaVal - 100;
+          const metric = line === "P1" ? "Assay" : "Color";
+          const status = Math.abs(err) <= 0.5
+            ? `Within spec (${err >= 0 ? "+" : ""}${err.toFixed(2)}%)`
+            : `${metric} is ${Math.abs(err).toFixed(2)}% ${err > 0 ? "HIGH" : "LOW"}`;
+
+          const res = {
+            oldCorr: curCorr,
+            newCorr,
+            delta,
+            status,
+            chatText: `${line}: ${curCorr.toFixed(2)}% ➔ ${newCorr.toFixed(2)}% (${metric}: ${qaVal.toFixed(2)}%)`
+          };
+
+          state[line] = { curCorr: String(curCorr), qaPct: String(qaVal), lastRes: res };
+          addHistory(line, `${curCorr.toFixed(2)}% ➔ ${newCorr.toFixed(2)}% (${metric} ${qaVal.toFixed(2)})`);
+          saveState();
+          renderResult(res);
+          renderHistory();
+        }
+      });
+
+      document.getElementById("continew-reset-btn").addEventListener("click", () => {
+        if (state.activeLine === "SYRUP") {
+          state.SYRUP.curCorr = "0";
+          state.SYRUP.qaBrix = "0";
+          state.SYRUP.lastRes = null;
+        } else {
+          state[state.activeLine].curCorr = "0";
+          state[state.activeLine].qaPct = "0";
+          state[state.activeLine].lastRes = null;
+        }
+        saveState();
+        renderLine();
+      });
+
+      document.getElementById("continew-copy-btn").addEventListener("click", () => {
+        const current = state.activeLine === "SYRUP" ? state.SYRUP.lastRes : state[state.activeLine].lastRes;
+        if (!current) return;
+
+        const tempArea = document.createElement("textarea");
+        tempArea.value = current.chatText;
+        tempArea.style.position = "fixed";
+        tempArea.style.opacity = "0";
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempArea);
+
+        const label = document.getElementById("continew-copy-text");
+        label.textContent = "Copied!";
+        setTimeout(() => { label.textContent = "Copy Chat"; }, 1500);
+      });
+
+      document.getElementById("continew-clear-log").addEventListener("click", () => {
+        state.history = [];
+        saveState();
+        renderHistory();
+      });
+
+      loadSetpoints();
+      renderLine();
+    })();
+  </script>
+
+  <!-- AUTOMATIC SERVICE WORKER UPDATE & SYNC -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        let refreshing = false;
+
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          if (refreshing) return;
+          refreshing = true;
+          window.location.reload();
+        });
+
+        navigator.serviceWorker.register("./sw.js", { scope: "./" }).then((reg) => {
+          reg.update();
+
+          document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === "visible") {
+              reg.update();
+            }
+          });
+        });
+      });
+    }
+  </script>
+
+  <!-- SPLASH ENTRANCE SCRIPT -->
+  <script>
+    (function () {
+      const splash = document.getElementById("appSplash");
+      const container = document.getElementById("tetraAppContainer");
+      if (!splash || !container) return;
+
+      window.addEventListener("DOMContentLoaded", () => {
+        setTimeout(() => {
+          splash.classList.add("hide");
+          container.classList.add("is-entering");
+          setTimeout(() => container.classList.remove("is-entering"), 950);
+          setTimeout(() => splash.remove(), 520);
+        }, 3000);
+      });
+    })();
+  </script>
+</body>
+</html>

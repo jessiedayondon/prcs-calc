@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prcs-calc • Process Engineering Suite</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #060911;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Subtle animated engineering grid background */
+    .tech-grid {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    }
+    .glow-crimson {
+      box-shadow: 0 0 45px -6px rgba(220, 38, 38, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .card-glass {
+      background: linear-gradient(160deg, rgba(30, 41, 59, 0.52) 0%, rgba(15, 23, 42, 0.82) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .card-glass:hover {
+      border-color: rgba(239, 68, 68, 0.5);
+      transform: translateY(-3px);
+      box-shadow: 0 24px 48px -12px rgba(220, 38, 38, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .phone-frame {
+      background: linear-gradient(145deg, #334155 0%, #0f172a 45%, #1e293b 100%);
+      box-shadow:
+        0 30px 70px -15px rgba(0, 0, 0, 0.85),
+        0 0 50px -10px rgba(220, 38, 38, 0.35),
+        inset 0 1px 2px rgba(255, 255, 255, 0.35);
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.75; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    .status-dot {
+      animation: pulseGlow 2.4s infinite ease-in-out;
+    }
+    @keyframes scanLine {
+      0% { transform: translateY(-100%); opacity: 0; }
+      50% { opacity: 0.45; }
+      100% { transform: translateY(380%); opacity: 0; }
+    }
+    .scan-beam {
+      animation: scanLine 5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="tech-grid min-h-screen flex flex-col justify-between selection:bg-red-600 selection:text-white">
+
+  <!-- Ambient Top & Side Spotlights -->
+  <div class="pointer-events-none fixed -top-10 left-1/2 -translate-x-1/2 w-[95vw] max-w-4xl h-80 bg-red-600/20 blur-[130px] rounded-full z-0"></div>
+  <div class="pointer-events-none fixed bottom-10 right-0 w-80 h-80 bg-emerald-500/10 blur-[120px] rounded-full z-0"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="relative z-20 w-full border-b border-white/10 bg-slate-950/75 backdrop-blur-xl sticky top-0">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="w-3 h-3 rounded-full bg-emerald-400 shadow-[0_0_12px_#4ade80] status-dot"></span>
+        <span class="font-extrabold text-lg sm:text-xl tracking-tight text-white">Prcs-calc</span>
+        <span class="hidden sm:inline-block font-mono-tech text-[11px] px-2.5 py-0.5 rounded-full bg-red-500/15 text-red-400 border border-red-500/30">
+          PWA v2.5 • OFFLINE ENGINE
+        </span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span class="text-xs font-semibold text-slate-400 hidden md:inline">Engineered by <strong class="text-slate-200">Jessie</strong></span>
+        <a href="./index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-red-600 to-red-800 hover:from-red-500 hover:to-red-700 text-white text-sm font-bold shadow-lg shadow-red-950/50 transition active:scale-95">
+          <span>Open App</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-16 flex-1 w-full">
+
+    <!-- Hero Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-xs font-mono-tech text-slate-200 shadow-inner">
+          <span class="w-2 h-2 rounded-full bg-red-500"></span>
+          <span>PRODUCTION &amp; QA PROCESS SUITE</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-black tracking-tight text-white leading-[1.08]">
+          Precision Line Calculations.
+          <span class="block mt-1 text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-rose-500 to-amber-300">
+            Zero Lag. 100% Offline.
+          </span>
+        </h1>
+
+        <p class="text-slate-300 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+          Built for instant floor decisions—combining live CIP tracking, interpolated tank strapping curves, CO₂ start-up dosing, and Continew correction in one installable mobile app.
+        </p>
+
+        <!-- Live Telemetry Strip -->
+        <div class="grid grid-cols-3 gap-2.5 max-w-md mx-auto lg:mx-0 pt-1">
+          <div class="rounded-xl bg-slate-900/80 border border-white/10 px-3 py-2.5 text-center lg:text-left">
+            <div class="font-mono-tech text-lg sm:text-xl font-extrabold text-white">4</div>
+            <div class="text-[11px] font-medium text-slate-400">Process Modules</div>
+          </div>
+          <div class="rounded-xl bg-slate-900/80 border border-white/10 px-3 py-2.5 text-center lg:text-left">
+            <div class="font-mono-tech text-lg sm:text-xl font-extrabold text-emerald-400">0 ms</div>
+            <div class="text-[11px] font-medium text-slate-400">Offline Latency</div>
+          </div>
+          <div class="rounded-xl bg-slate-900/80 border border-white/10 px-3 py-2.5 text-center lg:text-left">
+            <div class="font-mono-tech text-lg sm:text-xl font-extrabold text-amber-400">Auto</div>
+            <div class="text-[11px] font-medium text-slate-400">Cloud Sync</div>
+          </div>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+          <a href="./index.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-red-600 to-red-800 hover:from-red-500 hover:to-red-700 text-white font-extrabold text-base glow-crimson transition active:scale-95">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>Launch Web App</span>
+          </a>
+
+          <button type="button" id="installPwaBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-base transition active:scale-95">
+            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span id="installBtnLabel">Install to Phone</span>
+          </button>
+        </div>
+
+        <!-- Copy Link Bar for Workmates -->
+        <div class="pt-1 flex flex-col sm:flex-row items-center gap-2 max-w-md mx-auto lg:mx-0">
+          <div class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-900/95 border border-white/15 text-xs font-mono-tech text-slate-300 shadow-lg">
+            <span id="shareUrlText" class="truncate">https://your-site.com/prcs-calc/</span>
+            <button type="button" id="copyLinkBtn" class="ml-3 shrink-0 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-sans font-bold text-xs transition active:scale-95">
+              Copy Link
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE INTERACTIVE PHONE SIMULATOR -->
+      <div class="lg:col-span-5 flex flex-col items-center">
+        <div class="w-full max-w-[340px] rounded-[2.4rem] p-3 phone-frame relative">
+          <!-- Phone Speaker Notch -->
+          <div class="w-24 h-1.5 bg-slate-950/90 rounded-full mx-auto mb-2.5 border border-white/10"></div>
+
+          <div class="rounded-[1.75rem] bg-[#14080a] border border-white/15 p-4 space-y-3 relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-red-950 via-red-500 to-red-950"></div>
+            <div class="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-red-500/10 to-transparent scan-beam"></div>
+
+            <!-- Interactive App Header -->
+            <div class="flex items-center justify-between pt-1">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#4ade80]"></span>
+                <span class="font-extrabold text-sm text-white">Continew Correction ▾</span>
+              </div>
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-900/90 border border-white/20 text-slate-200">Live Demo</span>
+            </div>
+
+            <!-- Interactive Tabs -->
+            <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-900/80 border border-white/15 text-center text-[11px] font-bold">
+              <button type="button" data-demo-tab="P1" class="demo-tab-btn py-1.5 rounded-lg bg-gradient-to-r from-red-600 to-red-800 text-white shadow transition">
+                Part 1<div class="text-[9px] font-medium opacity-85">Assay</div>
+              </button>
+              <button type="button" data-demo-tab="P2" class="demo-tab-btn py-1.5 rounded-lg text-slate-400 hover:text-white transition">
+                Part 2<div class="text-[9px] font-medium opacity-75">Color</div>
+              </button>
+              <button type="button" data-demo-tab="SYRUP" class="demo-tab-btn py-1.5 rounded-lg text-slate-400 hover:text-white flex items-center justify-center transition">
+                FS Brix
+              </button>
+            </div>
+
+            <!-- Interactive Inputs -->
+            <div class="rounded-xl bg-slate-900/70 border border-white/15 p-3 space-y-2.5">
+              <div class="flex justify-between items-center">
+                <span id="demoLineTitle" class="text-[11px] font-bold text-slate-100">T760 Part 1 • Assay</span>
+                <span id="demoLineSpec" class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Target: 100.00%</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label for="demoCurCorr" class="block text-[10px] text-slate-300 font-semibold mb-1">Correction</label>
+                  <div class="relative flex items-center">
+                    <input id="demoCurCorr" type="number" step="0.01" value="1.00" class="w-full px-2.5 py-1.5 pr-6 rounded-lg bg-white text-slate-900 font-mono-tech font-bold text-xs outline-none focus:ring-2 focus:ring-red-500" />
+                    <span class="absolute right-2 text-[10px] font-bold text-slate-400">%</span>
+                  </div>
+                </div>
+                <div>
+                  <label for="demoQaVal" id="demoQaLabel" class="block text-[10px] text-slate-300 font-semibold mb-1">FS Assay</label>
+                  <div class="relative flex items-center">
+                    <input id="demoQaVal" type="number" step="0.01" value="103.11" class="w-full px-2.5 py-1.5 pr-7 rounded-lg bg-white text-slate-900 font-mono-tech font-bold text-xs outline-none focus:ring-2 focus:ring-red-500" />
+                    <span id="demoQaUnit" class="absolute right-2 text-[10px] font-bold text-slate-400">%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Computed Result -->
+            <div class="rounded-xl bg-slate-900/85 border border-white/15 border-t-2 border-t-red-500 p-3 space-y-2">
+              <div class="flex justify-between items-center border-b border-white/10 pb-1.5">
+                <span class="text-[11px] font-extrabold tracking-wider text-slate-200">RESULTS</span>
+                <span class="text-[9px] font-mono-tech px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">LIVE PREVIEW</span>
+              </div>
+              <div class="rounded-lg bg-emerald-500/15 py-3 text-center">
+                <div class="text-[10px] text-slate-300 font-semibold">New Correction Value</div>
+                <div id="demoResVal" class="font-mono-tech text-2xl font-extrabold text-emerald-400">-2.05%</div>
+              </div>
+              <div class="flex justify-between text-[11px]">
+                <span class="text-slate-400">Correction Adjustment:</span>
+                <span id="demoResStep" class="font-mono-tech font-bold text-white">1.00% ➔ -2.05%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="mt-3 text-[11px] font-mono-tech text-slate-400">↑ Tap tabs or edit numbers to test live</span>
+      </div>
+    </section>
+
+    <!-- 4 Modules Grid -->
+    <section class="mt-16 sm:mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">4 Integrated Process Modules</h2>
+          <p class="text-sm text-slate-400">One lightweight app replacing spreadsheets, manual logs, and guesswork.</p>
+        </div>
+        <span class="font-mono-tech text-xs text-emerald-400">● Auto-Sync Service Worker Active</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="card-glass rounded-2xl p-5 transition duration-200">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono-tech text-xs font-bold px-2.5 py-1 rounded-lg bg-red-500/20 text-red-400 border border-red-500/30">MODULE 01</span>
+            <span class="text-xs text-slate-400">CIP + Yield</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-1">Tetra Process</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Live CIP expiration countdowns by tank &amp; flavor, empty volume presets, and instant net solids excess/short calculation.</p>
+        </div>
+
+        <div class="card-glass rounded-2xl p-5 transition duration-200">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono-tech text-xs font-bold px-2.5 py-1 rounded-lg bg-red-500/20 text-red-400 border border-red-500/30">MODULE 02</span>
+            <span class="text-xs text-slate-400">Cloud + Offline</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-1">Volume Correction</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Syncs tank strapping curves directly from Google Sheets with piecewise linear interpolation and offline fallback.</p>
+        </div>
+
+        <div class="card-glass rounded-2xl p-5 transition duration-200">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono-tech text-xs font-bold px-2.5 py-1 rounded-lg bg-red-500/20 text-red-400 border border-red-500/30">MODULE 03</span>
+            <span class="text-xs text-slate-400">Carbonation</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-1">Gas Volume</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Computes exact CO₂ start-up consumption in kilograms factoring target GV, high-level tank volume, pre-drain, and tolerance.</p>
+        </div>
+
+        <div class="card-glass rounded-2xl p-5 transition duration-200">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono-tech text-xs font-bold px-2.5 py-1 rounded-lg bg-red-500/20 text-red-400 border border-red-500/30">MODULE 04</span>
+            <span class="text-xs text-slate-400">T760 • T770 • T720</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-1">Continew Correction</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Calculates Part 1 Assay, Part 2 Color, and T720 SS FS Brix corrections with one-tap group chat summary and shift history.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workmate 2-Step Install Guide + Instant Scan QR -->
+    <section id="installGuide" class="mt-14 card-glass rounded-2xl p-6 sm:p-8 border border-white/15">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-6 pb-6 border-b border-white/10">
+        <div>
+          <span class="font-mono-tech text-xs text-red-400 uppercase tracking-wider">Instant Deployment</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">Install on Your Phone (No App Store Needed)</h2>
+          <p class="text-sm text-slate-400 mt-1">Scan the QR code with your phone camera or follow the 3-step guide below.</p>
+        </div>
+
+        <!-- Auto-Generated QR Code for Workmates -->
+        <div class="flex items-center gap-4 bg-slate-950/80 border border-white/15 rounded-2xl p-3 self-start md:self-auto">
+          <div class="bg-white p-2 rounded-xl shrink-0">
+            <img id="qrCodeImg" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https://prcs-calc.netlify.app/" alt="Scan QR to open Prcs-calc" class="w-20 h-20 block" />
+          </div>
+          <div class="pr-2">
+            <div class="text-xs font-extrabold text-white">Scan to Launch</div>
+            <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">Point your phone camera here to open &amp; install instantly.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Android -->
+        <div class="rounded-xl bg-slate-950/60 border border-white/10 p-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-sm">A</span>
+            <h3 class="font-bold text-white text-base">Android (Chrome / Edge)</h3>
+          </div>
+          <ol class="text-sm text-slate-300 space-y-2 list-decimal list-inside">
+            <li>Tap <strong class="text-white">Launch Web App</strong> above.</li>
+            <li>Tap the <strong class="text-white">⋮ (three dots)</strong> menu at the top-right of Chrome.</li>
+            <li>Tap <strong class="text-emerald-400">Install app</strong> or <strong class="text-emerald-400">Add to Home screen</strong>.</li>
+          </ol>
+        </div>
+
+        <!-- iOS -->
+        <div class="rounded-xl bg-slate-950/60 border border-white/10 p-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold text-sm">iOS</span>
+            <h3 class="font-bold text-white text-base">iPhone / iPad (Safari)</h3>
+          </div>
+          <ol class="text-sm text-slate-300 space-y-2 list-decimal list-inside">
+            <li>Open the link in <strong class="text-white">Safari</strong> and tap <strong class="text-white">Launch Web App</strong>.</li>
+            <li>Tap the <strong class="text-white">Share icon</strong> (square with upward arrow) at the bottom.</li>
+            <li>Scroll down and tap <strong class="text-sky-400">Add to Home Screen</strong>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/10 py-6 text-center text-xs text-slate-500">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>Prcs-calc Progressive Web Application</span>
+      <span class="font-mono-tech text-slate-400">Engineered by Jessie</span>
+    </div>
+  </footer>
+
+  <!-- Interactive Demo, QR Code, PWA Install & Share Link Script -->
+  <script>
+    (function () {
+      // 1. Live Interactive Phone Simulator Logic
+      const demoTabs = document.querySelectorAll(".demo-tab-btn");
+      const demoLineTitle = document.getElementById("demoLineTitle");
+      const demoLineSpec = document.getElementById("demoLineSpec");
+      const demoQaLabel = document.getElementById("demoQaLabel");
+      const demoQaUnit = document.getElementById("demoQaUnit");
+      const demoCurCorr = document.getElementById("demoCurCorr");
+      const demoQaVal = document.getElementById("demoQaVal");
+      const demoResVal = document.getElementById("demoResVal");
+      const demoResStep = document.getElementById("demoResStep");
+
+      let demoLine = "P1";
+      const demoConfigs = {
+        P1:    { title: "T760 Part 1 • Assay", spec: "Target: 100.00%", label: "FS Assay", unit: "%",   target: 100,   defCorr: "1.00",  defQa: "103.11" },
+        P2:    { title: "T770 Part 2 • Color", spec: "Target: 100.00%", label: "FS Color", unit: "%",   target: 100,   defCorr: "-2.50", defQa: "103.11" },
+        SYRUP: { title: "T720 SS • FS Brix",   spec: "41.07 ± 0.20",   label: "FS Brix",  unit: "°Bx", target: 41.07, defCorr: "0.00",  defQa: "41.45" }
+      };
+
+      function updateDemoCalc() {
+        const cfg = demoConfigs[demoLine];
+        const cur = parseFloat(demoCurCorr.value) || 0;
+        const qa = parseFloat(demoQaVal.value);
+        if (!qa || qa <= 0) {
+          demoResVal.textContent = "--";
+          demoResStep.textContent = "--";
+          return;
+        }
+        const next = (((100 + cur) / qa) * cfg.target) - 100;
+        demoResVal.textContent = `${next >= 0 ? "+" : ""}${next.toFixed(2)}%`;
+        demoResStep.textContent = `${cur.toFixed(2)}% ➔ ${next.toFixed(2)}%`;
+      }
+
+      demoTabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          demoLine = btn.dataset.demoTab;
+          const cfg = demoConfigs[demoLine];
+
+          demoTabs.forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? "demo-tab-btn py-1.5 rounded-lg bg-gradient-to-r from-red-600 to-red-800 text-white shadow transition"
+              : "demo-tab-btn py-1.5 rounded-lg text-slate-400 hover:text-white transition" + (b.dataset.demoTab === "SYRUP" ? " flex items-center justify-center" : "");
+          });
+
+          demoLineTitle.textContent = cfg.title;
+          demoLineSpec.textContent = cfg.spec;
+          demoQaLabel.textContent = cfg.label;
+          demoQaUnit.textContent = cfg.unit;
+          demoCurCorr.value = cfg.defCorr;
+          demoQaVal.value = cfg.defQa;
+          updateDemoCalc();
+        });
+      });
+
+      demoCurCorr.addEventListener("input", updateDemoCalc);
+      demoQaVal.addEventListener("input", updateDemoCalc);
+      updateDemoCalc();
+
+      // 2. Display actual hosted URL & update QR Code dynamically
+      const shareUrlEl = document.getElementById("shareUrlText");
+      const qrCodeImg = document.getElementById("qrCodeImg");
+      const currentBaseUrl = window.location.href.replace(/portal\.html.*$/, "");
+      if (currentBaseUrl.startsWith("http")) {
+        if (shareUrlEl) shareUrlEl.textContent = currentBaseUrl;
+        if (qrCodeImg) {
+          qrCodeImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(currentBaseUrl)}`;
+        }
+      }
+
+      // 3. Copy link button for group chat sharing
+      const copyBtn = document.getElementById("copyLinkBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => {
+          const textToCopy = shareUrlEl ? shareUrlEl.textContent : window.location.href;
+          const temp = document.createElement("textarea");
+          temp.value = textToCopy;
+          temp.style.position = "fixed";
+          temp.style.opacity = "0";
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          document.body.removeChild(temp);
+
+          copyBtn.textContent = "Copied!";
+          setTimeout(() => { copyBtn.textContent = "Copy Link"; }, 1800);
+        });
+      }
+
+      // 4. Native Android/Desktop PWA Install Prompt Trigger
+      let deferredPrompt = null;
+      const installBtn = document.getElementById("installPwaBtn");
+      const installLabel = document.getElementById("installBtnLabel");
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installLabel) installLabel.textContent = "Install App Now";
+      });
+
+      if (installBtn) {
+        installBtn.addEventListener("click", async () => {
+          if (deferredPrompt) {
+            deferredPrompt.prompt();
+            await deferredPrompt.userChoice;
+            deferredPrompt = null;
+          } else {
+            document.getElementById("installGuide")?.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
