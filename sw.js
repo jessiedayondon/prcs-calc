@@ -1,4 +1,4 @@
-const CACHE_NAME = "prcs-calc-v21";
+const CACHE_NAME = "prcs-calc-v22";
 const ASSETS = [
   "./",
   "./index.html",
