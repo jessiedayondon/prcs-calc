@@ -2850,12 +2850,12 @@ T595,34000,0`;
          // Tell the operator when the correction values actually changed.
          if (prevFp && prevFp !== newFp) {
            statusText.textContent =
-             "✓ Synced • Correction values UPDATED (" + new Date().toLocaleString() + ")";
+             "✓ Synced • Values UPDATED (" + new Date().toLocaleString() + ")";
          } else {
            statusText.textContent = "✓ Synced • " + new Date().toLocaleString();
          }
        } catch (err) {
-         statusText.textContent = "Sync failed (Offline). Using saved data.";
+         statusText.textContent = "Sync failed. Using saved data.";
        }
      }
     
