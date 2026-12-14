@@ -691,7 +691,7 @@
 
     @media (max-width: 880px) {
       .hero-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 32px;
         align-items: center;
       }
@@ -750,6 +750,69 @@
       .phone-viewport {
         height: clamp(360px, 78dvh, 540px);
       }
+    }
+
+    /* ===== Auto-adjust for phone / iOS / tablet / laptop / desktop ===== */
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    footer {
+      padding-bottom: calc(22px + env(safe-area-inset-bottom));
+    }
+
+    img, svg, iframe { max-width: 100%; }
+    .hero-copy, .phone-wrap { min-width: 0; }
+    .share-url { min-width: 0; }
+    .os-list a { word-break: break-all; }
+
+    /* Touch devices: no sticky hover, bigger tap targets */
+    @media (hover: none) and (pointer: coarse) {
+      .module-card:hover { transform: none; }
+      .btn-primary, .btn-secondary, .btn-copy-link { min-height: 44px; }
+      .phone-reset-btn { padding: 6px 12px; font-size: 11px; }
+    }
+
+    /* Large desktop / wide monitors */
+    @media (min-width: 1280px) {
+      .container { max-width: 1240px; }
+      .hero-title { font-size: 54px; }
+      .hero-desc { font-size: 17px; }
+      .modules-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    @media (min-width: 1700px) {
+      .container { max-width: 1400px; }
+      html { font-size: 17px; }
+    }
+
+    /* Tablet portrait: modules in 2 columns, centered phone */
+    @media (min-width: 641px) and (max-width: 880px) {
+      .phone-chassis { max-width: 420px; }
+      .phone-viewport { height: clamp(560px, 70dvh, 720px); }
+    }
+
+    /* Small phones */
+    @media (max-width: 380px) {
+      .brand-name { font-size: 17px; }
+      .author-pill { display: none; }
+      .stats-row { gap: 6px; }
+      .stat-box { padding: 9px 8px; }
+      .stat-num { font-size: 16px; }
+      .stat-label { font-size: 10.5px; }
+      .install-card { padding: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     }
   </style>
 </head>
@@ -1002,6 +1065,34 @@
         new ResizeObserver(syncIframeToViewport).observe(phoneViewport);
       }
       syncIframeToViewport();
+
+      // 2. Copy link
+      const copyBtn = document.getElementById("copyLinkBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(APP_URL);
+          } catch (e) {
+            const ta = document.createElement("textarea");
+            ta.value = APP_URL;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (_) {}
+            ta.remove();
+          }
+          copyBtn.textContent = "Copied!";
+          setTimeout(() => { copyBtn.textContent = "Copy Link"; }, 1600);
+        });
+      }
+
+      // 3. Install to phone
+      const installBtn = document.getElementById("installPwaBtn");
+      const installLabel = document.getElementById("installBtnLabel");
+      let deferredPrompt = null;
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
         if (installLabel) installLabel.textContent = "Install App Now";
       });
 
