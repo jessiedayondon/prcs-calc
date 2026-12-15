@@ -25,7 +25,7 @@
       --text-main: #f8fafc;
       --text-sub: #cbd5e1;
       --text-muted: #94a3b8;
-      --glass-bg: linear-gradient(165deg, rgba(24, 28, 42, 0.62) 0%, rgba(15, 23, 42, 0.48) 100%);
+      --glass-bg: linear-gradient(165deg, rgba(24, 28, 42, 0.78) 0%, rgba(15, 23, 42, 0.68) 100%);
       --glass-border: rgba(255, 255, 255, 0.16);
       --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
@@ -40,10 +40,16 @@
 
     html {
       scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      width: 100%;
+      overflow-x: hidden;
     }
 
     body {
+      width: 100%;
       min-height: 100vh;
+      min-height: 100dvh;
       background-color: var(--bg-base);
       background-image:
         radial-gradient(circle at 50% -10%, rgba(220, 38, 38, 0.24) 0%, transparent 55%),
@@ -55,6 +61,8 @@
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
     }
 
     body::before {
@@ -73,11 +81,13 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* Fluid full-width container matching prcs-calc responsive behavior */
     .container {
       width: 100%;
-      max-width: min(1140px, 94vw);
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 0 clamp(14px, 3vw, 24px);
+      padding-left: clamp(12px, 3.5vw, 28px);
+      padding-right: clamp(12px, 3.5vw, 28px);
     }
 
     /* Sticky Top Navbar */
@@ -85,15 +95,14 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(13, 10, 14, 0.78);
-      backdrop-filter: blur(14px) saturate(130%);
-      -webkit-backdrop-filter: blur(14px) saturate(130%);
+      width: 100%;
+      background: rgba(13, 10, 14, 0.94);
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .navbar-inner {
       width: 100%;
-      height: 64px;
+      height: 62px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -101,31 +110,32 @@
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
       color: #ffffff;
+      min-width: 0;
+      min-height: 38px;
+      padding: 4px 2px;
+      line-height: 1;
     }
 
     .brand-dot {
-      width: 11px;
-      height: 11px;
+      flex-shrink: 0;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 35%, #86efac 0%, #22c55e 55%, #15803d 100%);
       box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.25), 0 0 10px rgba(34, 197, 94, 0.85);
-      animation: pulseDot 2.4s ease-in-out infinite;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.25), 0 0 8px rgba(34, 197, 94, 0.8); }
-      50% { box-shadow: 0 0 0 5px rgba(74, 222, 128, 0.14), 0 0 14px rgba(74, 222, 128, 0.95); }
     }
 
     .brand-name {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.4px;
+      font-size: clamp(22px, 5.4vw, 26px);
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      white-space: nowrap;
+      line-height: 1;
     }
 
     .version-pill {
@@ -136,22 +146,28 @@
       background: rgba(220, 38, 38, 0.16);
       border: 1px solid rgba(239, 68, 68, 0.35);
       color: #fca5a5;
+      white-space: nowrap;
     }
 
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-shrink: 0;
+      line-height: 1;
     }
 
     .author-pill {
+      display: inline-flex;
+      align-items: center;
       font-size: 11.5px;
       font-weight: 700;
       color: #f8fafc;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.24);
-      padding: 4px 11px;
+      padding: 5px 11px;
       border-radius: 999px;
+      line-height: 1;
     }
 
     .btn-primary {
@@ -179,28 +195,36 @@
     }
 
     .btn-nav {
-      padding: 8px 15px;
-      font-size: 13.5px;
+      padding: 8px 14px;
+      font-size: 13px;
+      line-height: 1;
+      white-space: nowrap;
+      min-height: 36px;
     }
 
     /* Main Layout */
     main {
       flex: 1;
-      padding: clamp(24px, 4vw, 44px) 0 clamp(44px, 6vw, 68px);
+      width: 100%;
+      padding-top: clamp(20px, 4vw, 44px);
+      padding-bottom: clamp(40px, 6vw, 68px);
     }
 
     /* Hero Grid */
     .hero-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-      gap: clamp(24px, 4vw, 40px);
+      gap: clamp(22px, 4vw, 40px);
       align-items: center;
+      width: 100%;
     }
 
     .hero-copy {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
+      min-width: 0;
+      width: 100%;
     }
 
     .eyebrow {
@@ -226,7 +250,7 @@
     }
 
     .hero-title {
-      font-size: clamp(32px, 5vw, 50px);
+      font-size: clamp(28px, 6.2vw, 50px);
       font-weight: 900;
       line-height: 1.08;
       letter-spacing: -0.9px;
@@ -242,18 +266,19 @@
     }
 
     .hero-desc {
-      font-size: 16px;
+      font-size: clamp(14.5px, 3.6vw, 16px);
       line-height: 1.6;
       color: var(--text-sub);
-      max-width: 540px;
+      max-width: 560px;
     }
 
     /* Telemetry Strip */
     .stats-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
-      max-width: 440px;
+      width: 100%;
+      max-width: 460px;
     }
 
     .stat-box {
@@ -261,11 +286,12 @@
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-highlight);
       border-radius: 13px;
-      padding: 11px 13px;
+      padding: 11px 12px;
+      min-width: 0;
     }
 
     .stat-num {
-      font-size: 19px;
+      font-size: clamp(17px, 4.2vw, 19px);
       font-weight: 800;
       color: #ffffff;
     }
@@ -274,7 +300,7 @@
     .stat-num.amber { color: var(--amber-400); }
 
     .stat-label {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--text-muted);
       margin-top: 2px;
@@ -284,12 +310,13 @@
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 11px;
+      width: 100%;
     }
 
     .btn-hero {
-      padding: 14px 24px;
-      font-size: 15.5px;
+      padding: 14px 22px;
+      font-size: 15px;
       border-radius: 14px;
     }
 
@@ -323,25 +350,46 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      max-width: 460px;
+      width: 100%;
+      max-width: 480px;
       padding: 7px 8px 7px 14px;
       border-radius: 13px;
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.9);
       border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6);
     }
 
+    .share-url-scroll {
+      flex: 1;
+      min-width: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+      padding-bottom: 2px;
+    }
+
+    .share-url-scroll::-webkit-scrollbar {
+      height: 3px;
+    }
+
+    .share-url-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+    }
+
     .share-url {
+      display: inline-block;
       font-size: 12px;
       color: var(--text-sub);
-      overflow: hidden;
-      text-overflow: ellipsis;
       white-space: nowrap;
+      user-select: all;
     }
 
     .btn-copy-link {
       flex-shrink: 0;
-      padding: 7px 13px;
+      padding: 8px 13px;
       border-radius: 9px;
       border: 1px solid rgba(255, 255, 255, 0.22);
       background: var(--emerald-600);
@@ -356,19 +404,20 @@
       transform: scale(0.96);
     }
 
-    /* Phone Frame Embedding Live App */
+    /* Phone Frame Embedding Authentic App */
     .phone-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
       width: 100%;
+      min-width: 0;
     }
 
     .phone-chassis {
       width: 100%;
-      max-width: 400px;
-      border-radius: 38px;
-      padding: 11px;
+      max-width: 410px;
+      border-radius: 34px;
+      padding: 10px;
       background: linear-gradient(155deg, #334155 0%, #0f172a 48%, #1e293b 100%);
       border: 1px solid rgba(255, 255, 255, 0.25);
       box-shadow:
@@ -381,7 +430,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 2px 12px 9px;
+      gap: 8px;
+      padding: 2px 10px 8px;
     }
 
     .phone-demo-badge {
@@ -392,6 +442,7 @@
       font-weight: 800;
       letter-spacing: 0.5px;
       color: var(--emerald-400);
+      white-space: nowrap;
     }
 
     .phone-demo-badge::before {
@@ -403,21 +454,23 @@
     }
 
     .phone-notch {
-      width: 84px;
+      width: 68px;
       height: 5px;
       border-radius: 999px;
       background: rgba(2, 6, 23, 0.9);
+      flex-shrink: 1;
     }
 
     .phone-reset-btn {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: #cbd5e1;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 4px 9px;
       border-radius: 999px;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .phone-reset-btn:hover {
@@ -429,37 +482,550 @@
       display: flex;
       align-items: center;
       gap: 6px;
-    }
-
-    .phone-chassis.expanded {
-      max-width: 100%;
-      border-radius: 26px;
-    }
-
-    .phone-chassis.expanded .phone-viewport {
-      height: min(82vh, 840px);
+      flex-shrink: 0;
     }
 
     .phone-viewport {
       width: 100%;
-      height: clamp(540px, 76dvh, 780px);
-      border-radius: 26px;
+      height: auto;
+      min-height: 560px;
+      border-radius: 24px;
       overflow: hidden;
-      background: #14080a;
+      background-color: #14080a;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.28) 0%, transparent 55%),
+        radial-gradient(circle at 85% 90%, rgba(153, 27, 27, 0.22) 0%, transparent 50%),
+        linear-gradient(180deg, #1a0b0e 0%, #0f172a 100%);
       border: 1px solid rgba(255, 255, 255, 0.16);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Authentic Prcs-calc Embedded UI (Zero lag, fits cleanly with zero internal scroll) */
+    .p-app-screen {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 10px 10px;
+      gap: 6px;
+      color: #0f172a;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .p-app-screen::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #450a0a, #dc2626, #450a0a);
+      z-index: 3;
+    }
+
+    .p-app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 4px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 40;
+    }
+
+    .p-module-switcher {
       position: relative;
     }
 
-    .app-iframe {
-      --iframe-scale: 0.9;
-      --iframe-base-width: 400px;
-      width: var(--iframe-base-width);
-      height: calc(100% / var(--iframe-scale));
-      transform: scale(var(--iframe-scale));
-      transform-origin: 0 0;
+    .p-module-switch-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 2px 4px 2px 2px;
+      background: transparent;
       border: none;
-      display: block;
-      background: #14080a;
+      cursor: pointer;
+    }
+
+    .p-brand-mark {
+      flex-shrink: 0;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #86efac 0%, #22c55e 55%, #15803d 100%);
+      box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.25), 0 0 8px rgba(34, 197, 94, 0.85);
+    }
+
+    .p-app-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: #ffffff;
+    }
+
+    .p-switch-caret {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .p-module-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 195px;
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      padding: 5px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 3px solid #dc2626;
+      border-radius: 12px;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5);
+      z-index: 60;
+    }
+
+    .p-module-menu.open {
+      display: flex;
+    }
+
+    .p-module-option {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .p-module-option:hover {
+      background: #f1f5f9;
+    }
+
+    .p-module-option.active {
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+      color: #ffffff;
+    }
+
+    .p-app-subtitle {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.35px;
+      color: #f8fafc;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      padding: 3px 8px;
+      border-radius: 999px;
+      line-height: 1.2;
+    }
+
+    /* Quick 4-Module Pill Bar inside Phone for One-Tap Switching */
+    .p-quick-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .p-quick-btn {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #cbd5e1;
+      border-radius: 8px;
+      padding: 5px 2px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .p-quick-btn.active {
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+    }
+
+    .p-app-view {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 6px;
+      overflow: visible;
+    }
+
+    .p-app-view.active {
+      display: flex;
+    }
+
+    .p-card {
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 11px;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .p-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .p-card-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #f8fafc;
+      letter-spacing: 0.55px;
+    }
+
+    .p-btn-save-sm {
+      background: #16a34a;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 7px;
+      padding: 3px 9px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .p-tank-row {
+      display: flex;
+      gap: 6px;
+      align-items: flex-end;
+    }
+
+    .p-field-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .p-field-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #f8fafc;
+      padding-left: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .p-app-input,
+    .p-app-select {
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 7px;
+      color: #0f172a;
+      font-size: 12.5px;
+      line-height: 1.2;
+      font-weight: 700;
+      padding: 5px 8px;
+      outline: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .p-app-input[readonly] {
+      background: #e2e8f0;
+      color: #475569;
+      border-color: #cbd5e1;
+    }
+
+    .p-app-input::placeholder {
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .p-result-value {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+    }
+
+    .p-result-row.highlight {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 1px;
+      border-bottom: none;
+      margin-top: 2px;
+      padding: 5px 8px;
+      border-radius: 9px;
+      background: rgba(22, 163, 74, 0.22);
+      text-align: center;
+    }
+
+    .p-result-row.highlight .p-result-label {
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .p-result-row.highlight .p-result-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: #4ade80;
+    }
+
+    .p-calib-status-note {
+      font-size: 10px;
+      font-weight: 600;
+      color: #4ade80;
+      text-align: right;
+    }
+
+    .p-cip-tag {
+      background: rgba(15, 23, 42, 0.88);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 7px;
+      padding: 0 10px;
+      height: 27px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .p-cip-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: rgba(220, 252, 231, 0.92);
+      color: #15803d;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .p-correction-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .p-field-group.active-tank .p-field-label {
+      color: #fca5a5;
+    }
+
+    .p-field-group.active-tank .p-preset-input {
+      background: #fff5f5;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+
+    .p-input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 6px;
+    }
+
+    .p-input-with-unit {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .p-preset-input {
+      padding-right: 18px;
+      font-size: 11.5px;
+    }
+
+    .p-measure-input {
+      padding-right: 34px;
+    }
+
+    .p-unit-tag {
+      position: absolute;
+      right: 7px;
+      color: #475569;
+      font-size: 9.5px;
+      font-weight: 800;
+      pointer-events: none;
+    }
+
+    .p-action-row {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .p-btn-calculate {
+      flex: 1;
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .p-btn-calculate:active {
+      transform: scale(0.98);
+    }
+
+    .p-btn-reset {
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+      border: 1px solid #ffffff;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .p-btn-reset:active {
+      transform: scale(0.97);
+    }
+
+    .p-results-card {
+      background: linear-gradient(165deg, rgba(15, 23, 42, 0.82) 0%, rgba(15, 23, 42, 0.72) 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-top: 3px solid #dc2626;
+      border-radius: 11px;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .p-results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 3px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .p-results-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #f8fafc;
+    }
+
+    .p-btn-copy {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .p-result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      line-height: 1.2;
+    }
+
+    .p-result-label {
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    /* Continew Tabs & History inside Phone */
+    .p-continew-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.72);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      flex-shrink: 0;
+    }
+
+    .p-continew-tab-btn {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      padding: 5px 4px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 11px;
+      line-height: 1.15;
+      cursor: pointer;
+    }
+
+    .p-continew-tab-btn small {
+      font-size: 9.5px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .p-continew-tab-btn.active {
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+      color: #ffffff;
+    }
+
+    .p-spec-pill {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #4ade80;
+      background: rgba(22, 163, 74, 0.22);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .p-continew-history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .p-continew-history-item {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 7px;
+      padding: 5px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      color: #f8fafc;
+    }
+
+    .p-continew-history-item .time {
+      color: #94a3b8;
+      font-size: 9.5px;
     }
 
     .phone-caption {
@@ -467,11 +1033,13 @@
       font-size: 11.5px;
       color: var(--text-muted);
       text-align: center;
+      line-height: 1.4;
     }
 
     /* Section Headings */
     .section {
-      margin-top: 68px;
+      margin-top: clamp(48px, 7vw, 68px);
+      width: 100%;
     }
 
     .section-head {
@@ -480,11 +1048,11 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .section-title {
-      font-size: clamp(21px, 3vw, 26px);
+      font-size: clamp(20px, 4.8vw, 26px);
       font-weight: 800;
       color: #ffffff;
       letter-spacing: -0.3px;
@@ -505,19 +1073,23 @@
     /* 4 Modules Grid */
     .modules-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      width: 100%;
     }
 
     .glass-card {
       background: var(--glass-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--glass-border);
       box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.65), var(--glass-highlight);
       border-radius: 18px;
       padding: 20px;
+      width: 100%;
       transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .module-card {
+      cursor: pointer;
     }
 
     .module-card:hover {
@@ -530,6 +1102,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 10px;
     }
 
@@ -564,7 +1137,7 @@
 
     /* Install Section */
     .install-card {
-      padding: 26px;
+      padding: clamp(18px, 4vw, 26px);
       border-top: 3px solid var(--crimson-600);
     }
 
@@ -573,9 +1146,9 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 22px;
-      margin-bottom: 22px;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
@@ -589,15 +1162,16 @@
 
     .os-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
     }
 
     .os-box {
-      background: rgba(10, 14, 24, 0.62);
+      background: rgba(10, 14, 24, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 14px;
-      padding: 18px;
+      padding: 16px;
+      min-width: 0;
     }
 
     .os-head {
@@ -608,6 +1182,7 @@
     }
 
     .os-badge {
+      flex-shrink: 0;
       width: 32px;
       height: 32px;
       border-radius: 9px;
@@ -643,21 +1218,27 @@
       gap: 8px;
       font-size: 13.5px;
       color: var(--text-sub);
+      line-height: 1.45;
     }
 
     .os-list strong {
       color: #ffffff;
     }
 
-    .os-list .hl-green { color: var(--emerald-400); }
-    .os-list .hl-sky { color: #7dd3fc; }
+    .os-list a {
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .hl-green { color: var(--emerald-400) !important; }
+    .hl-sky { color: #7dd3fc !important; }
 
     /* Footer */
     footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 22px 0;
-      font-size: 12px;
-      color: var(--text-muted);
+      width: 100%;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(10, 8, 12, 0.72);
+      padding: 20px 0 calc(20px + env(safe-area-inset-bottom));
     }
 
     .footer-inner {
@@ -665,154 +1246,100 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .footer-dev {
+      color: var(--text-sub);
     }
 
     /* Responsive Breakpoints */
-    @media (max-width: 1024px) and (min-width: 641px) {
-      .hero-grid {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
-        gap: 24px;
-        align-items: start;
-      }
-      .phone-chassis {
-        max-width: 360px;
-      }
-      .phone-viewport {
-        height: 660px;
-      }
-      .app-iframe {
-        --iframe-scale: 0.85;
-      }
-      .modules-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 880px) {
+    @media (max-width: 900px) {
       .hero-grid {
         grid-template-columns: minmax(0, 1fr);
-        gap: 32px;
-        align-items: center;
+        gap: 28px;
       }
+
       .hero-copy {
         align-items: center;
         text-align: center;
       }
+
       .eyebrow {
         align-self: center;
       }
-      .stats-row,
-      .share-bar {
-        width: 100%;
-        max-width: 520px;
+
+      .hero-desc {
+        max-width: 100%;
       }
+
+      .stats-row {
+        max-width: 100%;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .share-bar {
+        max-width: 100%;
+      }
+
       .phone-chassis {
-        max-width: 380px;
+        max-width: 440px;
       }
     }
 
     @media (max-width: 640px) {
-      .version-pill {
+      .navbar-inner {
+        height: 58px;
+      }
+
+      .version-pill,
+      .author-pill {
         display: none;
       }
-      .author-pill {
-        font-size: 11px;
-        padding: 3px 9px;
-      }
-      .btn-nav {
-        padding: 7px 11px;
-        font-size: 12.5px;
-      }
+
       .modules-grid,
       .os-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
+
       .hero-actions {
+        flex-direction: column;
+      }
+
+      .hero-actions .btn-hero,
+      .hero-actions .btn-secondary {
         width: 100%;
       }
-      .btn-hero,
-      .btn-secondary {
-        width: 100%;
-      }
+
       .phone-chassis {
         max-width: 100%;
-        border-radius: 30px;
-        padding: 9px;
+        border-radius: 26px;
+        padding: 8px;
       }
+
       .phone-viewport {
-        height: clamp(520px, 74dvh, 700px);
-        border-radius: 22px;
+        height: auto;
+        min-height: 530px;
+        border-radius: 20px;
       }
-    }
 
-    @media (max-height: 620px) and (orientation: landscape) {
-      .phone-viewport {
-        height: clamp(360px, 78dvh, 540px);
+      .footer-inner {
+        justify-content: center;
+        text-align: center;
       }
-    }
-
-    /* ===== Auto-adjust for phone / iOS / tablet / laptop / desktop ===== */
-    html {
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-    }
-
-    body {
-      min-height: 100vh;
-      min-height: 100dvh;
-      padding-left: env(safe-area-inset-left);
-      padding-right: env(safe-area-inset-right);
-    }
-
-    footer {
-      padding-bottom: calc(22px + env(safe-area-inset-bottom));
-    }
-
-    img, svg, iframe { max-width: 100%; }
-    .hero-copy, .phone-wrap { min-width: 0; }
-    .share-url { min-width: 0; }
-    .os-list a { word-break: break-all; }
-
-    /* Touch devices: no sticky hover, bigger tap targets */
-    @media (hover: none) and (pointer: coarse) {
-      .module-card:hover { transform: none; }
-      .btn-primary, .btn-secondary, .btn-copy-link { min-height: 44px; }
-      .phone-reset-btn { padding: 6px 12px; font-size: 11px; }
-    }
-
-    /* Large desktop / wide monitors */
-    @media (min-width: 1280px) {
-      .container { max-width: 1240px; }
-      .hero-title { font-size: 54px; }
-      .hero-desc { font-size: 17px; }
-      .modules-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-
-    @media (min-width: 1700px) {
-      .container { max-width: 1400px; }
-      html { font-size: 17px; }
-    }
-
-    /* Tablet portrait: modules in 2 columns, centered phone */
-    @media (min-width: 641px) and (max-width: 880px) {
-      .phone-chassis { max-width: 420px; }
-      .phone-viewport { height: clamp(560px, 70dvh, 720px); }
-    }
-
-    /* Small phones */
-    @media (max-width: 380px) {
-      .brand-name { font-size: 17px; }
-      .author-pill { display: none; }
-      .stats-row { gap: 6px; }
-      .stat-box { padding: 9px 8px; }
-      .stat-num { font-size: 16px; }
-      .stat-label { font-size: 10.5px; }
-      .install-card { padding: 18px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     }
   </style>
 </head>
@@ -824,99 +1351,533 @@
       <a href="https://jessiedayondon.github.io/prcs-calc/index.html" class="brand">
         <span class="brand-dot" aria-hidden="true"></span>
         <span class="brand-name">Prcs-calc</span>
-        <span class="version-pill mono">PWA • OFFLINE ENGINE</span>
+        <span class="version-pill mono">v21 PWA</span>
       </a>
 
       <div class="nav-right">
         <span class="author-pill">Jessie</span>
         <a href="https://jessiedayondon.github.io/prcs-calc/index.html" class="btn-primary btn-nav">
-          <span>Open Full App</span>
-          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-          </svg>
+          Launch App ↗
         </a>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Hero Section -->
+    <!-- Hero + Embedded App -->
     <section class="hero-grid">
       <div class="hero-copy">
-        <div class="eyebrow mono">
-          <span class="eyebrow-dot"></span>
-          <span>Process Tool Suite</span>
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>MOP PROCESS CALCULATOR</span>
         </div>
 
         <h1 class="hero-title">
-          Process Equipment Calculations.
-          <span>Zero Lag. 100% Offline.</span>
+          Floor-Ready Process Math.
+          <span>Zero Guesswork.</span>
         </h1>
 
         <p class="hero-desc">
-          Built for instant floor decisions—combining live Tetra CIP countdowns, interpolated FST volume corrections, CO₂ start-up dosing, and Continew correction in one installable mobile PWA.
+          Built for fast, accurate production floor calculations across Tetra Process, Tank Volume Calibration, Gas Volume CO₂ start-up, and Continew Assay/Color/Brix corrections—with offline caching and Google Sheets sync.
         </p>
 
         <div class="stats-row">
           <div class="stat-box">
-            <div class="stat-num mono">4</div>
+            <div class="stat-num mono">4-in-1</div>
             <div class="stat-label">Process Modules</div>
           </div>
           <div class="stat-box">
-            <div class="stat-num green mono">0 ms</div>
-            <div class="stat-label">Offline Latency</div>
+            <div class="stat-num green mono">100%</div>
+            <div class="stat-label">Offline Ready</div>
           </div>
           <div class="stat-box">
-            <div class="stat-num amber mono">Auto</div>
-            <div class="stat-label">Data Sync</div>
+            <div class="stat-num amber mono">v21</div>
+            <div class="stat-label">Sheets Synced</div>
           </div>
         </div>
 
         <div class="hero-actions">
           <a href="https://jessiedayondon.github.io/prcs-calc/index.html" class="btn-primary btn-hero">
-            <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <span>Launch Web App</span>
+            Open Live App ↗
           </a>
-
           <button type="button" id="installPwaBtn" class="btn-secondary">
-            <svg width="18" height="18" fill="none" stroke="#4ade80" stroke-width="2.3" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
             <span id="installBtnLabel">Install to Phone</span>
           </button>
         </div>
 
+        <!-- Direct Copyable URL for Co-Workers -->
         <div class="share-bar">
-          <span id="shareUrlText" class="share-url mono">https://jessiedayondon.github.io/prcs-calc/index.html</span>
-          <button type="button" id="copyLinkBtn" class="btn-copy-link">Copy Link</button>
+          <div class="share-url-scroll" title="Scroll horizontally to view full link">
+            <span class="share-url mono" id="shareUrlText">https://jessiedayondon.github.io/prcs-calc/index.html</span>
+          </div>
+          <button type="button" class="btn-copy-link" id="copyLinkBtn">Copy Link</button>
         </div>
       </div>
 
-      <!-- Live Embedded App in Demo Mode -->
+      <!-- Authentic Prcs-calc App Preview (Interactive Live Demo) -->
       <div class="phone-wrap">
         <div class="phone-chassis">
           <div class="phone-top-bar">
-            <span class="phone-demo-badge mono">LIVE DEMO</span>
+            <span class="phone-demo-badge mono">INTERACTIVE DEMO</span>
             <div class="phone-notch"></div>
             <div class="phone-actions-top">
-              <button type="button" id="expandDemoBtn" class="phone-reset-btn mono" title="Expand demo frame">Expand</button>
-              <button type="button" id="reloadDemoBtn" class="phone-reset-btn mono" title="Reload demo">Reload</button>
+              <button type="button" id="nextDemoBtn" class="phone-reset-btn mono" title="Cycle module">Next →</button>
             </div>
           </div>
-          <div class="phone-viewport">
-            <iframe
-              id="liveAppFrame"
-              class="app-iframe"
-              src="https://jessiedayondon.github.io/prcs-calc/index.html?demo=1"
-              title="Prcs-calc Live Interactive Demo"
-              loading="eager"
-            ></iframe>
+
+          <div class="phone-viewport" id="demoShowcase">
+            <div class="p-app-screen">
+              <!-- Shared Top Bar with Dropdown -->
+              <header class="p-app-header">
+                <div class="p-module-switcher">
+                  <button type="button" id="pModuleSwitchBtn" class="p-module-switch-btn" aria-expanded="false">
+                    <span class="p-brand-mark" aria-hidden="true"></span>
+                    <span id="pActiveModuleTitle" class="p-app-title">Tetra Process</span>
+                    <span class="p-switch-caret">▾</span>
+                  </button>
+
+                  <div id="pModuleMenu" class="p-module-menu" role="menu">
+                    <button type="button" class="p-module-option active" data-target="p-view-tetra" data-title="Tetra Process">Tetra Process</button>
+                    <button type="button" class="p-module-option" data-target="p-view-calibration" data-title="Volume Correction">Volume Correction</button>
+                    <button type="button" class="p-module-option" data-target="p-view-gas-volume" data-title="Gas Volume">Gas Volume</button>
+                    <button type="button" class="p-module-option" data-target="p-view-continew" data-title="Continew Correction">Continew Correction</button>
+                  </div>
+                </div>
+
+                <span class="p-app-subtitle">Jessie</span>
+              </header>
+
+              <!-- One-Tap 4-Module Bar -->
+              <div class="p-quick-nav" role="tablist" aria-label="Process Modules">
+                <button type="button" class="p-quick-btn active" data-target="p-view-tetra" data-title="Tetra Process">1. Tetra</button>
+                <button type="button" class="p-quick-btn" data-target="p-view-calibration" data-title="Volume Correction">2. Volume</button>
+                <button type="button" class="p-quick-btn" data-target="p-view-gas-volume" data-title="Gas Volume">3. Gas Vol</button>
+                <button type="button" class="p-quick-btn" data-target="p-view-continew" data-title="Continew Correction">4. Continew</button>
+              </div>
+
+              <!-- WINDOW 1: Tetra Process -->
+              <section id="p-view-tetra" class="p-app-view active">
+                <div class="p-card">
+                  <div class="p-tank-row">
+                    <div class="p-field-group">
+                      <label class="p-field-label">Tank</label>
+                      <select id="pTetraTank" class="p-app-select">
+                        <option value="T702A" selected>T702A</option>
+                        <option value="T702B">T702B</option>
+                        <option value="T702C">T702C</option>
+                        <option value="T451">T451</option>
+                        <option value="LINE 9">LINE 9</option>
+                      </select>
+                    </div>
+                    <div class="p-cip-tag">CIP</div>
+                  </div>
+                  <div class="p-cip-badge">
+                    <span>✓</span>
+                    <span id="pCipText">CIP Valid until 12/17/26 06:30 (44h 15m left)</span>
+                  </div>
+                </div>
+
+                <div class="p-card">
+                  <div class="p-card-header">
+                    <span class="p-card-title">Empty Volume Presets</span>
+                    <span class="p-btn-save-sm">Save</span>
+                  </div>
+                  <div class="p-correction-grid">
+                    <div class="p-field-group active-tank" data-p-tank="T702A">
+                      <label class="p-field-label">T702A</label>
+                      <div class="p-input-with-unit">
+                        <input type="number" step="any" data-preset-tank="T702A" class="p-app-input p-preset-input" placeholder="185" />
+                        <span class="p-unit-tag">L</span>
+                      </div>
+                    </div>
+                    <div class="p-field-group" data-p-tank="T702B">
+                      <label class="p-field-label">T702B</label>
+                      <div class="p-input-with-unit">
+                        <input type="number" step="any" data-preset-tank="T702B" class="p-app-input p-preset-input" placeholder="192" />
+                        <span class="p-unit-tag">L</span>
+                      </div>
+                    </div>
+                    <div class="p-field-group" data-p-tank="T702C">
+                      <label class="p-field-label">T702C</label>
+                      <div class="p-input-with-unit">
+                        <input type="number" step="any" data-preset-tank="T702C" class="p-app-input p-preset-input" placeholder="178" />
+                        <span class="p-unit-tag">L</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="p-card">
+                  <div class="p-field-group">
+                    <label class="p-field-label">Flavor</label>
+                    <select id="pTetraFlavor" class="p-app-select">
+                      <option value="MMFA" selected>MMFA</option>
+                      <option value="MMFO">MMFO</option>
+                      <option value="MMFP">MMFP</option>
+                      <option value="MMFM">MMFM</option>
+                    </select>
+                  </div>
+
+                  <div class="p-input-grid">
+                    <div class="p-field-group">
+                      <label class="p-field-label">Tank Scada Volume</label>
+                      <div class="p-input-with-unit">
+                        <input type="number" step="any" id="pTetraGross" class="p-app-input p-measure-input" placeholder="e.g. 740" />
+                        <span class="p-unit-tag">L</span>
+                      </div>
+                    </div>
+                    <div class="p-field-group">
+                      <label class="p-field-label">Empty Volume</label>
+                      <div class="p-input-with-unit">
+                        <input type="number" step="any" id="pTetraEmpty" class="p-app-input p-measure-input" placeholder="e.g. 185" />
+                        <span class="p-unit-tag">L</span>
+                      </div>
+                    </div>
+                    <div class="p-field-group">
+                      <label class="p-field-label">Brix Reading</label>
+                      <div class="p-input-with-unit">
+                        <input type="number" step="any" id="pTetraBrix" class="p-app-input p-measure-input" placeholder="e.g. 12.4" />
+                        <span class="p-unit-tag">°Bx</span>
+                      </div>
+                    </div>
+                    <div class="p-field-group">
+                      <label class="p-field-label">Density</label>
+                      <div class="p-input-with-unit">
+                        <input type="number" step="any" id="pTetraDensity" class="p-app-input p-measure-input" placeholder="Auto" />
+                        <span class="p-unit-tag">g/cm³</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="p-action-row">
+                  <button type="button" id="pTetraCalcBtn" class="p-btn-calculate">Calculate</button>
+                  <button type="button" id="pTetraResetBtn" class="p-btn-reset">Reset</button>
+                </div>
+
+                <div class="p-results-card">
+                  <div class="p-results-header">
+                    <span class="p-results-title">Results</span>
+                    <span class="p-btn-copy">Copy Summary</span>
+                  </div>
+                  <div class="p-result-row">
+                    <span class="p-result-label">Actual Volume:</span>
+                    <span class="p-result-value" id="pTetraResNet">— L</span>
+                  </div>
+                  <div class="p-result-row">
+                    <span class="p-result-label">Actual Weight:</span>
+                    <span class="p-result-value" id="pTetraResAct">— kg</span>
+                  </div>
+                  <div class="p-result-row">
+                    <span class="p-result-label">Theo Weight:</span>
+                    <span class="p-result-value" id="pTetraResTheo">— kg</span>
+                  </div>
+                  <div class="p-result-row highlight">
+                    <span class="p-result-label">Excess / Short:</span>
+                    <span class="p-result-value" id="pTetraResVar">— kg</span>
+                  </div>
+                </div>
+              </section>
+
+              <!-- WINDOW 2: Tank Volume Calculator (Volume Correction) -->
+              <section id="p-view-calibration" class="p-app-view">
+                <div class="p-card">
+                  <div class="p-card-header">
+                    <span class="p-card-title">Tank Calibration</span>
+                    <button type="button" id="pCalibSyncBtn" class="p-btn-save-sm">↻ Sync Data</button>
+                  </div>
+                  <div class="p-field-group">
+                    <label class="p-field-label" for="pCalibTank">Select Tank</label>
+                    <select id="pCalibTank" class="p-app-select">
+                      <option value="T500" selected>T500</option>
+                      <option value="T510">T510</option>
+                      <option value="T520">T520</option>
+                      <option value="T530">T530</option>
+                      <option value="T540">T540</option>
+                      <option value="T550">T550</option>
+                      <option value="T560">T560</option>
+                      <option value="T570">T570</option>
+                      <option value="T580">T580</option>
+                      <option value="T590">T590</option>
+                      <option value="T595">T595</option>
+                    </select>
+                  </div>
+                  <div class="p-calib-status-note" id="pCalibStatus">Offline ready • Built-in calibration curve</div>
+                </div>
+
+                <div class="p-card">
+                  <div style="display: flex; gap: 5px; align-items: flex-end;">
+                    <div class="p-field-group" style="flex: 2;">
+                      <label class="p-field-label" for="pCalibFlavor">Flavor</label>
+                      <select id="pCalibFlavor" class="p-app-select">
+                        <option value="CCE" selected>CCE</option>
+                        <option value="CCR">CCR</option>
+                        <option value="CCZ">CCZ</option>
+                        <option value="SPKL">SPKL</option>
+                        <option value="RTO">RTO</option>
+                        <option value="RTL">RTL</option>
+                        <option value="RTS">RTS</option>
+                        <option value="RTG">RTG</option>
+                        <option value="RTLy">RTLy</option>
+                        <option value="SP">SP</option>
+                        <option value="SPZ">SPZ</option>
+                        <option value="SPLemon">SPLemon</option>
+                        <option value="AWRootbeer">AWRootbeer</option>
+                        <option value="LiftBerrybolt">LiftBerrybolt</option>
+                        <option value="LiftCitrusblast">LiftCitrusblast</option>
+                      </select>
+                    </div>
+                    <div class="p-field-group" style="flex: 1;">
+                      <label class="p-field-label" for="pCalibType">Type</label>
+                      <select id="pCalibType" class="p-app-select">
+                        <option value="FS" selected>FS</option>
+                        <option value="SS">SS</option>
+                      </select>
+                    </div>
+                    <div class="p-field-group" style="flex: 1;">
+                      <label class="p-field-label" for="pCalibUnits">Units</label>
+                      <input type="number" step="any" id="pCalibUnits" class="p-app-input" placeholder="0" />
+                    </div>
+                  </div>
+
+                  <div class="p-input-grid">
+                    <div class="p-field-group">
+                      <label class="p-field-label" for="pCalibScada">Tank Scada Volume</label>
+                      <div class="p-input-with-unit">
+                        <input type="number" step="any" id="pCalibScada" class="p-app-input p-measure-input" placeholder="0" />
+                        <span class="p-unit-tag">L</span>
+                      </div>
+                    </div>
+                    <div class="p-field-group">
+                      <label class="p-field-label" for="pCalibEmptyVol">Empty Volume</label>
+                      <div class="p-input-with-unit">
+                        <input type="number" step="any" id="pCalibEmptyVol" class="p-app-input p-measure-input" value="-39.00" readonly />
+                        <span class="p-unit-tag">L</span>
+                      </div>
+                    </div>
+                    <div class="p-field-group">
+                      <label class="p-field-label" for="pCalibBrix">Brix Reading</label>
+                      <div class="p-input-with-unit">
+                        <input type="number" step="any" id="pCalibBrix" class="p-app-input p-measure-input" placeholder="0.0" />
+                        <span class="p-unit-tag">°Bx</span>
+                      </div>
+                    </div>
+                    <div class="p-field-group">
+                      <label class="p-field-label" for="pCalibDensity">Density</label>
+                      <div class="p-input-with-unit">
+                        <input type="number" step="any" id="pCalibDensity" class="p-app-input p-measure-input" placeholder="1.0000" />
+                        <span class="p-unit-tag">g/cm³</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="p-action-row">
+                  <button type="button" id="pCalibCalcBtn" class="p-btn-calculate">Calculate</button>
+                  <button type="button" id="pCalibResetBtn" class="p-btn-reset">Reset</button>
+                </div>
+
+                <div class="p-results-card">
+                  <div class="p-results-header">
+                    <span class="p-results-title">Results</span>
+                  </div>
+                  <div class="p-result-row">
+                    <span class="p-result-label">Actual Volume:</span>
+                    <span class="p-result-value" id="pCalibResNetVol">--</span>
+                  </div>
+                  <div class="p-result-row">
+                    <span class="p-result-label">Theo. Volume:</span>
+                    <span class="p-result-value" id="pCalibResTheoVol">--</span>
+                  </div>
+                  <div class="p-result-row">
+                    <span class="p-result-label">Actual Weight:</span>
+                    <span class="p-result-value" id="pCalibResActWeight">--</span>
+                  </div>
+                  <div class="p-result-row">
+                    <span class="p-result-label">Theo. Weight:</span>
+                    <span class="p-result-value" id="pCalibResTheoWeight">--</span>
+                  </div>
+                  <div class="p-result-row highlight">
+                    <span class="p-result-label">Excess / Short:</span>
+                    <span class="p-result-value" id="pCalibResVariance">--</span>
+                  </div>
+                </div>
+              </section>
+
+              <!-- MODULE 3: GAS VOLUME -->
+              <section id="p-view-gas-volume" class="p-app-view">
+                <div class="p-card">
+                  <div class="p-card-header">
+                    <span class="p-card-title">CONSTANTS</span>
+                  </div>
+                  <div class="p-input-grid">
+                    <div class="p-field-group">
+                      <label class="p-field-label">Density of CO₂</label>
+                      <div class="p-input-with-unit">
+                        <input type="number" step="any" id="pGvDensity" class="p-app-input" placeholder="1.98" />
+                        <span class="p-unit-tag">kg/m³</span>
+                      </div>
+                    </div>
+                    <div class="p-field-group">
+                      <label class="p-field-label">Unit Conversion</label>
+                      <div class="p-input-with-unit">
+                        <input type="number" step="any" id="pGvConv" class="p-app-input" placeholder="1000" />
+                        <span class="p-unit-tag">L/m³</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="p-card">
+                  <div class="p-card-header">
+                    <span class="p-card-title">PARAMETERS</span>
+                  </div>
+                  <div class="p-input-grid">
+                    <div class="p-field-group">
+                      <label class="p-field-label">Target GV</label>
+                      <div class="p-input-with-unit">
+                        <input type="number" step="any" id="pGvTarget" class="p-app-input" placeholder="e.g. 3.85" />
+                        <span class="p-unit-tag">vol</span>
+                      </div>
+                    </div>
+                    <div class="p-field-group">
+                      <label class="p-field-label">Tolerance per Line</label>
+                      <div class="p-input-with-unit">
+                        <input type="number" step="any" id="pGvTol" class="p-app-input" placeholder="e.g. 3.50" />
+                        <span class="p-unit-tag">kg</span>
+                      </div>
+                    </div>
+                    <div class="p-field-group">
+                      <label class="p-field-label">Volume @ High Lvl</label>
+                      <div class="p-input-with-unit">
+                        <input type="number" step="any" id="pGvHighVol" class="p-app-input" placeholder="e.g. 15000" />
+                        <span class="p-unit-tag">L</span>
+                      </div>
+                    </div>
+                    <div class="p-field-group">
+                      <label class="p-field-label">CO₂ Cons. (Pre Drain)</label>
+                      <div class="p-input-with-unit">
+                        <input type="number" step="any" id="pGvPreDrain" class="p-app-input" placeholder="e.g. 4.20" />
+                        <span class="p-unit-tag">kgs</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="p-action-row">
+                  <button type="button" id="pGvCalcBtn" class="p-btn-calculate">Calculate</button>
+                  <button type="button" id="pGvResetBtn" class="p-btn-reset">Reset</button>
+                </div>
+
+                <div class="p-results-card">
+                  <div class="p-results-header">
+                    <span class="p-results-title">RESULTS</span>
+                  </div>
+                  <div class="p-result-row highlight">
+                    <span class="p-result-label">CO₂ Consumption @ Start-Up:</span>
+                    <span class="p-result-value" id="pGvResult">— kg</span>
+                  </div>
+                </div>
+              </section>
+
+              <!-- MODULE 4: CONTINEW CORRECTION (Part 1, Part 2, FS Brix) -->
+              <section id="p-view-continew" class="p-app-view">
+                <div class="p-continew-tabs">
+                  <button type="button" class="p-continew-tab-btn active" data-line="P1">Part 1<br><small>Assay</small></button>
+                  <button type="button" class="p-continew-tab-btn" data-line="P2">Part 2<br><small>Color</small></button>
+                  <button type="button" class="p-continew-tab-btn" data-line="SYRUP">FS Brix</button>
+                </div>
+
+                <!-- SEPARATE EDITABLE LINE SETPOINTS CARD -->
+                <div class="p-card">
+                  <div class="p-card-header">
+                    <span class="p-card-title">Setpoints</span>
+                    <span class="p-btn-save-sm">Save</span>
+                  </div>
+                  <div class="p-correction-grid">
+                    <div class="p-field-group active-tank" data-p-sp="P1">
+                      <label class="p-field-label">T760 Part 1</label>
+                      <div class="p-input-with-unit">
+                        <input type="number" step="any" id="pSpP1" class="p-app-input p-preset-input" placeholder="318.25" />
+                        <span class="p-unit-tag">kg/h</span>
+                      </div>
+                    </div>
+                    <div class="p-field-group" data-p-sp="P2">
+                      <label class="p-field-label">T770 Part 2</label>
+                      <div class="p-input-with-unit">
+                        <input type="number" step="any" id="pSpP2" class="p-app-input p-preset-input" placeholder="318.25" />
+                        <span class="p-unit-tag">kg/h</span>
+                      </div>
+                    </div>
+                    <div class="p-field-group" data-p-sp="SYRUP">
+                      <label class="p-field-label">T720 SS</label>
+                      <div class="p-input-with-unit">
+                        <input type="number" step="any" id="pSpSyrup" class="p-app-input p-preset-input" placeholder="27803.5" />
+                        <span class="p-unit-tag">kg/h</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- UNIFIED LINE INPUT CARD (Part 1 / Part 2 / FS Brix) -->
+                <div class="p-card">
+                  <div class="p-card-header">
+                    <span class="p-card-title" id="pContinewTitle">T760 Part 1 • Assay</span>
+                    <span class="p-spec-pill" id="pContinewSpec">Target: 100.00%</span>
+                  </div>
+                  <div class="p-input-grid">
+                    <div class="p-field-group">
+                      <label class="p-field-label">Correction</label>
+                      <div class="p-input-with-unit">
+                        <input type="number" step="any" id="pContinewCurCorr" class="p-app-input p-measure-input" placeholder="e.g. 1.00" />
+                        <span class="p-unit-tag">%</span>
+                      </div>
+                    </div>
+                    <div class="p-field-group">
+                      <label class="p-field-label" id="pContinewQaLabel">FS Assay</label>
+                      <div class="p-input-with-unit">
+                        <input type="number" step="any" id="pContinewQaVal" class="p-app-input p-measure-input" placeholder="e.g. 98.90" />
+                        <span class="p-unit-tag" id="pContinewQaUnit">%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="p-action-row">
+                  <button type="button" id="pContinewCalcBtn" class="p-btn-calculate">Calculate</button>
+                  <button type="button" id="pContinewResetBtn" class="p-btn-reset">Reset</button>
+                </div>
+
+                <div class="p-results-card">
+                  <div class="p-results-header">
+                    <span class="p-results-title">RESULTS</span>
+                    <span class="p-btn-copy">Copy Chat</span>
+                  </div>
+                  <div class="p-result-row">
+                    <span class="p-result-label">Correction Adjustment:</span>
+                    <span class="p-result-value" id="pContinewDelta">— %</span>
+                  </div>
+                  <div class="p-result-row highlight">
+                    <span class="p-result-label">New Correction Value</span>
+                    <span class="p-result-value" id="pContinewNewVal">— %</span>
+                  </div>
+                </div>
+
+                <div class="p-card" style="padding:6px 9px;gap:4px;">
+                  <div class="p-card-header">
+                    <span class="p-card-title">Adjustment Log</span>
+                  </div>
+                  <div class="p-continew-history-list" id="pContinewLogList">
+                    <div class="p-continew-history-item">
+                      <span class="time">Enter values above and tap Calculate to test</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
           </div>
         </div>
-        <span class="phone-caption mono">↑ Actual app running live — use the module dropdown inside to try all 4 tools</span>
+        <span class="phone-caption mono">↑ Type your own values into any field and tap Calculate to try the live demo</span>
       </div>
     </section>
 
@@ -931,7 +1892,7 @@
       </div>
 
       <div class="modules-grid">
-        <article class="glass-card module-card">
+        <article class="glass-card module-card" data-jump-view="p-view-tetra" data-jump-title="Tetra Process">
           <div class="module-top">
             <span class="module-tag mono">MODULE 01</span>
             <span class="module-meta">CIP + Yield</span>
@@ -940,7 +1901,7 @@
           <p class="module-desc">Live CIP expiration countdowns by tank &amp; flavor, empty volume presets, and instant net excess/short calculation.</p>
         </article>
 
-        <article class="glass-card module-card">
+        <article class="glass-card module-card" data-jump-view="p-view-calibration" data-jump-title="Volume Correction">
           <div class="module-top">
             <span class="module-tag mono">MODULE 02</span>
             <span class="module-meta">Cloud + Offline</span>
@@ -949,7 +1910,7 @@
           <p class="module-desc">Syncs FST volume correction directly from Google Sheets with piecewise linear interpolation and offline localStorage fallback.</p>
         </article>
 
-        <article class="glass-card module-card">
+        <article class="glass-card module-card" data-jump-view="p-view-gas-volume" data-jump-title="Gas Volume">
           <div class="module-top">
             <span class="module-tag mono">MODULE 03</span>
             <span class="module-meta">Carbonation</span>
@@ -958,7 +1919,7 @@
           <p class="module-desc">Computes exact carbo CO₂ start-up consumption in kilograms factoring target GV, high-level tank volume, pre-drain, and tolerance.</p>
         </article>
 
-        <article class="glass-card module-card">
+        <article class="glass-card module-card" data-jump-view="p-view-continew" data-jump-title="Continew Correction">
           <div class="module-top">
             <span class="module-tag mono">MODULE 04</span>
             <span class="module-meta">T760 • T770 • T720</span>
@@ -983,7 +1944,11 @@
         <div class="os-grid">
           <div class="os-box">
             <div class="os-head">
-              <span class="os-badge android">A</span>
+              <span class="os-badge android" aria-label="Android">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.523 15.341a.999.999 0 1 1 0-1.998.999.999 0 0 1 0 1.998m-11.046 0a.999.999 0 1 1 0-1.998.999.999 0 0 1 0 1.998m11.405-6.02 1.997-3.46a.416.416 0 0 0-.152-.567.416.416 0 0 0-.568.152L17.137 8.95c-1.48-.675-3.153-1.052-4.937-1.052s-3.457.377-4.937 1.052L5.241 5.446a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.567l1.997 3.46C3.088 11.186.835 14.664.5 18.75h23c-.335-4.086-2.588-7.564-5.618-9.429"/>
+                </svg>
+              </span>
               <h3>Android (Chrome / Edge)</h3>
             </div>
             <ol class="os-list">
@@ -995,7 +1960,11 @@
 
           <div class="os-box">
             <div class="os-head">
-              <span class="os-badge ios">iOS</span>
+              <span class="os-badge ios" aria-label="Apple">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.97 1.08.08 2.16-.53 2.83-1.34"/>
+                </svg>
+              </span>
               <h3>iPhone / iPad (Safari)</h3>
             </div>
             <ol class="os-list">
@@ -1011,8 +1980,11 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>Prcs-calc Progressive Web Application</span>
-      <span class="mono" style="color: #cbd5e1;">Developed by Jessie</span>
+      <span class="footer-brand">
+        <span class="brand-dot" style="width:8px;height:8px;" aria-hidden="true"></span>
+        <span>Prcs-calc Progressive Web Application</span>
+      </span>
+      <span class="footer-dev mono">Developed by Jessie</span>
     </div>
   </footer>
 
@@ -1020,51 +1992,431 @@
     (function () {
       const APP_URL = "https://jessiedayondon.github.io/prcs-calc/index.html";
 
-      // 1. Reload, expand, and dynamically fit embedded live app demo to any screen
-      const liveAppFrame = document.getElementById("liveAppFrame");
-      const reloadDemoBtn = document.getElementById("reloadDemoBtn");
-      const expandDemoBtn = document.getElementById("expandDemoBtn");
-      const phoneChassis = document.querySelector(".phone-chassis");
-      const phoneViewport = document.querySelector(".phone-viewport");
+      // 1. Zero-Lag Authentic Prcs-calc Showcase Controller
+      const views = [
+        { id: "p-view-tetra", title: "Tetra Process" },
+        { id: "p-view-calibration", title: "Volume Correction" },
+        { id: "p-view-gas-volume", title: "Gas Volume" },
+        { id: "p-view-continew", title: "Continew Correction" }
+      ];
+      let currentViewIdx = 0;
 
-      function syncIframeToViewport() {
-        if (!liveAppFrame || !phoneViewport) return;
-        const availWidth = phoneViewport.clientWidth;
-        if (!availWidth) return;
+      const switchBtn = document.getElementById("pModuleSwitchBtn");
+      const moduleMenu = document.getElementById("pModuleMenu");
+      const activeTitleEl = document.getElementById("pActiveModuleTitle");
+      const nextDemoBtn = document.getElementById("nextDemoBtn");
 
-        // Keep an ideal mobile-app layout width when wide, or match viewport width on narrow screens
-        const isExpanded = phoneChassis && phoneChassis.classList.contains("expanded");
-        const targetDesignWidth = isExpanded
-          ? Math.max(availWidth, 390)
-          : Math.min(Math.max(availWidth, 360), 430);
-        const scale = Math.min(1, Math.max(0.65, availWidth / targetDesignWidth));
+      function switchPreviewModule(targetId, titleText) {
+        const idx = views.findIndex((v) => v.id === targetId);
+        if (idx !== -1) currentViewIdx = idx;
 
-        liveAppFrame.style.setProperty("--iframe-base-width", `${targetDesignWidth}px`);
-        liveAppFrame.style.setProperty("--iframe-scale", scale.toFixed(4));
+        document.querySelectorAll(".p-app-view").forEach((el) => {
+          el.classList.toggle("active", el.id === targetId);
+        });
+        document.querySelectorAll(".p-module-option").forEach((opt) => {
+          opt.classList.toggle("active", opt.dataset.target === targetId);
+        });
+        document.querySelectorAll(".p-quick-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.target === targetId);
+        });
+        if (activeTitleEl && titleText) {
+          activeTitleEl.textContent = titleText;
+        }
+        if (moduleMenu) {
+          moduleMenu.classList.remove("open");
+          switchBtn?.setAttribute("aria-expanded", "false");
+        }
       }
 
-      if (reloadDemoBtn && liveAppFrame) {
-        reloadDemoBtn.addEventListener("click", () => {
-          liveAppFrame.src = APP_URL + "?demo=" + Date.now();
+      if (switchBtn && moduleMenu) {
+        switchBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const isOpen = moduleMenu.classList.toggle("open");
+          switchBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+        document.addEventListener("click", (e) => {
+          if (!switchBtn.contains(e.target) && !moduleMenu.contains(e.target)) {
+            moduleMenu.classList.remove("open");
+            switchBtn.setAttribute("aria-expanded", "false");
+          }
         });
       }
 
-      if (expandDemoBtn && phoneChassis) {
-        expandDemoBtn.addEventListener("click", () => {
-          const isExpanded = phoneChassis.classList.toggle("expanded");
-          expandDemoBtn.textContent = isExpanded ? "Compact" : "Expand";
-          requestAnimationFrame(syncIframeToViewport);
+      document.querySelectorAll(".p-module-option, .p-quick-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchPreviewModule(btn.dataset.target, btn.dataset.title);
         });
-      }
-
-      window.addEventListener("resize", syncIframeToViewport, { passive: true });
-      window.addEventListener("orientationchange", () => {
-        setTimeout(syncIframeToViewport, 120);
       });
-      if ("ResizeObserver" in window && phoneViewport) {
-        new ResizeObserver(syncIframeToViewport).observe(phoneViewport);
+
+      if (nextDemoBtn) {
+        nextDemoBtn.addEventListener("click", () => {
+          const next = views[(currentViewIdx + 1) % views.length];
+          switchPreviewModule(next.id, next.title);
+        });
       }
-      syncIframeToViewport();
+
+      // Clicking any of the 4 feature cards below jumps straight to that page in the phone
+      document.querySelectorAll("[data-jump-view]").forEach((card) => {
+        card.addEventListener("click", () => {
+          switchPreviewModule(card.dataset.jumpView, card.dataset.jumpTitle);
+          document.getElementById("demoShowcase")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      });
+
+      // Helper: Approximate Brix to Specific Gravity (20°C)
+      function brixToDensity(brix) {
+        if (!Number.isFinite(brix)) return NaN;
+        return 1 + (brix / (258.6 - ((brix / 258.2) * 227.1)));
+      }
+
+      // Interactive Calculator 1: Tetra Process
+      const tetraTankEl = document.getElementById("pTetraTank");
+      const tetraFlavorEl = document.getElementById("pTetraFlavor");
+      const tetraGrossEl = document.getElementById("pTetraGross");
+      const tetraEmptyEl = document.getElementById("pTetraEmpty");
+      const tetraBrixEl = document.getElementById("pTetraBrix");
+      const tetraDensityEl = document.getElementById("pTetraDensity");
+
+      const tetraCipStatus = {
+        T702A: "CIP Valid until 12/17/26 06:30 (44h 15m left)",
+        T702B: "CIP Valid until 12/17/26 02:10 (39h 55m left)",
+        T702C: "CIP Valid until 12/16/26 21:45 (35h 30m left)",
+        T451:  "CIP Valid until 12/17/26 08:00 (45h 45m left)",
+        "LINE 9": "CIP Valid until 12/17/26 04:20 (42h 05m left)"
+      };
+      const tetraTheoWeightMap = {
+        MMFA: 581.00,
+        MMFO: 984.15,
+        MMFP: 630.00,
+        MMFM: 700.00
+      };
+
+      tetraTankEl?.addEventListener("change", () => {
+        const tank = tetraTankEl.value;
+        document.querySelectorAll("[data-p-tank]").forEach((el) => {
+          el.classList.toggle("active-tank", el.dataset.pTank === tank);
+        });
+        document.getElementById("pCipText").textContent = tetraCipStatus[tank] || tetraCipStatus.T702A;
+        if (tank === "T451" || tank === "LINE 9") {
+          tetraGrossEl.value = "";
+          tetraEmptyEl.value = "";
+          tetraBrixEl.value = "";
+          tetraDensityEl.value = "";
+          tetraGrossEl.placeholder = "NA";
+          tetraEmptyEl.placeholder = "NA";
+          tetraBrixEl.placeholder = "NA";
+          tetraDensityEl.placeholder = "NA";
+          return;
+        }
+        tetraGrossEl.placeholder = "e.g. 740";
+        tetraEmptyEl.placeholder = "e.g. 185";
+        tetraBrixEl.placeholder = "e.g. 12.4";
+        tetraDensityEl.placeholder = "Auto";
+        const presetInput = document.querySelector(`[data-preset-tank="${tank}"]`);
+        if (presetInput && presetInput.value !== "") {
+          tetraEmptyEl.value = presetInput.value;
+        }
+      });
+
+      tetraBrixEl?.addEventListener("input", () => {
+        const bx = parseFloat(tetraBrixEl.value);
+        if (Number.isFinite(bx)) {
+          tetraDensityEl.value = brixToDensity(bx).toFixed(4);
+        } else {
+          tetraDensityEl.value = "";
+        }
+      });
+
+      document.getElementById("pTetraCalcBtn")?.addEventListener("click", () => {
+        const tank = tetraTankEl?.value;
+        if (tank === "T451" || tank === "LINE 9") return;
+
+        const gross = parseFloat(tetraGrossEl.value);
+        const empty = parseFloat(tetraEmptyEl.value) || 0;
+        const bx = parseFloat(tetraBrixEl.value);
+        const dens = parseFloat(tetraDensityEl.value) || brixToDensity(bx);
+
+        if (!Number.isFinite(gross) || !Number.isFinite(bx) || !Number.isFinite(dens)) return;
+
+        const netVol = Math.max(0, gross - empty);
+        const actWeight = netVol * dens * (bx / 100);
+        const theoWeight = tetraTheoWeightMap[tetraFlavorEl?.value] || 581.00;
+        const diff = actWeight - theoWeight;
+        const sign = diff > 0 ? "+" : "";
+
+        document.getElementById("pTetraResNet").textContent = `${netVol.toFixed(2)} L`;
+        document.getElementById("pTetraResAct").textContent = `${actWeight.toFixed(2)} kg`;
+        document.getElementById("pTetraResTheo").textContent = `${theoWeight.toFixed(2)} kg`;
+        document.getElementById("pTetraResVar").textContent = `${sign}${diff.toFixed(2)} kg`;
+      });
+
+      document.getElementById("pTetraResetBtn")?.addEventListener("click", () => {
+        tetraGrossEl.value = "";
+        tetraEmptyEl.value = "";
+        tetraBrixEl.value = "";
+        tetraDensityEl.value = "";
+        document.getElementById("pTetraResNet").textContent = "— L";
+        document.getElementById("pTetraResAct").textContent = "— kg";
+        document.getElementById("pTetraResTheo").textContent = "— kg";
+        document.getElementById("pTetraResVar").textContent = "— kg";
+      });
+
+      // Interactive Calculator 2: Volume Correction (Matches Module 2 Logic)
+      const calibTankEl = document.getElementById("pCalibTank");
+      const calibFlavorEl = document.getElementById("pCalibFlavor");
+      const calibTypeEl = document.getElementById("pCalibType");
+      const calibUnitsEl = document.getElementById("pCalibUnits");
+      const calibScadaEl = document.getElementById("pCalibScada");
+      const calibEmptyVolEl = document.getElementById("pCalibEmptyVol");
+      const calibBrixEl = document.getElementById("pCalibBrix");
+      const calibDensityEl = document.getElementById("pCalibDensity");
+
+      const CALIB_CURVES = {
+        T500: [{ ideal: 0, corr: -39 }, { ideal: 4500, corr: -39 }, { ideal: 9000, corr: -78 }, { ideal: 13500, corr: -117 }, { ideal: 18000, corr: -156 }],
+        T510: [{ ideal: 0, corr: -31 }, { ideal: 4500, corr: -32 }, { ideal: 9000, corr: -63 }, { ideal: 13500, corr: -97 }, { ideal: 18000, corr: -126 }],
+        T520: [{ ideal: 0, corr: -36 }, { ideal: 4500, corr: -38 }, { ideal: 9000, corr: -74 }, { ideal: 13500, corr: -113 }, { ideal: 18000, corr: -252 }],
+        T530: [{ ideal: 0, corr: -3 }, { ideal: 4500, corr: -24 }, { ideal: 9000, corr: -24 }, { ideal: 13500, corr: -24 }, { ideal: 18000, corr: -25 }],
+        T540: [{ ideal: 0, corr: 0 }, { ideal: 18000, corr: 0 }],
+        T550: [{ ideal: 0, corr: -40 }, { ideal: 4500, corr: -40 }, { ideal: 9000, corr: -79 }, { ideal: 13500, corr: -118 }, { ideal: 18000, corr: -154 }],
+        T560: [{ ideal: 0, corr: -55 }, { ideal: 8500, corr: -55 }, { ideal: 17000, corr: -54 }, { ideal: 25500, corr: -54 }, { ideal: 34000, corr: -56 }],
+        T570: [{ ideal: 0, corr: 0 }, { ideal: 34000, corr: 0 }],
+        T580: [{ ideal: 0, corr: -71 }, { ideal: 8500, corr: -71 }, { ideal: 17000, corr: -73 }, { ideal: 25500, corr: -72 }, { ideal: 34000, corr: -72 }],
+        T590: [{ ideal: 0, corr: 0 }, { ideal: 34000, corr: 0 }],
+        T595: [{ ideal: 0, corr: 0 }, { ideal: 34000, corr: 0 }]
+      };
+
+      const CALIB_FLAVOR_DATA = {
+        CCE:             { ss: 142.26, fs: 300 },
+        CCR:             { ss: 203.23, fs: 300 },
+        CCZ:             { ss: 0,      fs: 304.69 },
+        SPKL:            { ss: 125,    fs: 312.61 },
+        RTO:             { ss: 104.4,  fs: 332.87 },
+        RTL:             { ss: 110,    fs: 312.59 },
+        RTS:             { ss: 92,     fs: 399.64 },
+        RTG:             { ss: 92,     fs: 370.45 },
+        RTLy:            { ss: 93,     fs: 370.44 },
+        SP:              { ss: 98,     fs: 312.57 },
+        SPZ:             { ss: 0,      fs: 312.5 },
+        SPLemon:         { ss: 130,    fs: 370.51 },
+        AWRootbeer:      { ss: 93,     fs: 400.06 },
+        LiftBerrybolt:   { ss: 110,    fs: 370.33 },
+        LiftCitrusblast: { ss: 110,    fs: 312.6 }
+      };
+
+      function getCalibEmptyVolume(tank, scadaVal) {
+        const pts = CALIB_CURVES[tank];
+        if (!pts || !pts.length) return 0;
+        if (!Number.isFinite(scadaVal) || scadaVal <= pts[0].ideal) return pts[0].corr;
+        if (scadaVal >= pts[pts.length - 1].ideal) return pts[pts.length - 1].corr;
+
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p1 = pts[i];
+          const p2 = pts[i + 1];
+          if (scadaVal >= p1.ideal && scadaVal <= p2.ideal) {
+            if (p2.ideal === p1.ideal) return p1.corr;
+            const ratio = (scadaVal - p1.ideal) / (p2.ideal - p1.ideal);
+            return p1.corr + ratio * (p2.corr - p1.corr);
+          }
+        }
+        return pts[0].corr;
+      }
+
+      function syncCalibEmptyField() {
+        const tank = calibTankEl?.value || "T500";
+        const scada = parseFloat(calibScadaEl.value);
+        const emptyVal = getCalibEmptyVolume(tank, scada);
+        calibEmptyVolEl.value = emptyVal.toFixed(2);
+      }
+
+      function clearCalibResults() {
+        document.getElementById("pCalibResNetVol").textContent = "--";
+        document.getElementById("pCalibResTheoVol").textContent = "--";
+        document.getElementById("pCalibResActWeight").textContent = "--";
+        document.getElementById("pCalibResTheoWeight").textContent = "--";
+        document.getElementById("pCalibResVariance").textContent = "--";
+      }
+
+      function runVolumeCorrectionCalc() {
+        const units = parseFloat(calibUnitsEl.value);
+        const gross = parseFloat(calibScadaEl.value);
+        const brix = parseFloat(calibBrixEl.value);
+        const density = parseFloat(calibDensityEl.value);
+
+        if (!Number.isFinite(units) || !Number.isFinite(gross) || !Number.isFinite(brix) || !Number.isFinite(density)) {
+          clearCalibResults();
+          return;
+        }
+
+        const empty = parseFloat(calibEmptyVolEl.value) || 0;
+        const flavorData = CALIB_FLAVOR_DATA[calibFlavorEl?.value] || { ss: 0, fs: 0 };
+        const theoVol = flavorData.fs * units;
+        const theoWeight = flavorData.ss * units;
+
+        const netVol = Math.max(0, gross + empty);
+        const actWeight = netVol * density * (brix / 100);
+        const variance = actWeight - theoWeight;
+        const sign = variance > 0 ? "+" : "";
+
+        document.getElementById("pCalibResNetVol").textContent = `${netVol.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} L`;
+        document.getElementById("pCalibResTheoVol").textContent = `${theoVol.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} L`;
+        document.getElementById("pCalibResActWeight").textContent = `${actWeight.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kg`;
+        document.getElementById("pCalibResTheoWeight").textContent = `${theoWeight.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kg`;
+        document.getElementById("pCalibResVariance").textContent = `${sign}${variance.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kg`;
+      }
+
+      calibTankEl?.addEventListener("change", () => {
+        syncCalibEmptyField();
+        clearCalibResults();
+      });
+
+      [calibFlavorEl, calibTypeEl].forEach((el) => {
+        el?.addEventListener("change", clearCalibResults);
+      });
+
+      calibScadaEl?.addEventListener("input", syncCalibEmptyField);
+
+      document.getElementById("pCalibSyncBtn")?.addEventListener("click", () => {
+        const statusEl = document.getElementById("pCalibStatus");
+        if (statusEl) {
+          statusEl.textContent = "↻ Syncing with cloud...";
+          setTimeout(() => {
+            statusEl.textContent = "✓ Synced • Calibration curves updated";
+          }, 350);
+        }
+      });
+
+      document.getElementById("pCalibCalcBtn")?.addEventListener("click", runVolumeCorrectionCalc);
+
+      document.getElementById("pCalibResetBtn")?.addEventListener("click", () => {
+        calibUnitsEl.value = "";
+        calibScadaEl.value = "";
+        calibBrixEl.value = "";
+        calibDensityEl.value = "";
+        syncCalibEmptyField();
+        clearCalibResults();
+      });
+
+      // Interactive Calculator 3: Gas Volume
+      const gvDensityEl = document.getElementById("pGvDensity");
+      const gvConvEl = document.getElementById("pGvConv");
+      const gvTargetEl = document.getElementById("pGvTarget");
+      const gvTolEl = document.getElementById("pGvTol");
+      const gvHighVolEl = document.getElementById("pGvHighVol");
+      const gvPreDrainEl = document.getElementById("pGvPreDrain");
+
+      document.getElementById("pGvCalcBtn")?.addEventListener("click", () => {
+        const density = parseFloat(gvDensityEl.value) || 1.98;
+        const conv = parseFloat(gvConvEl.value) || 1000;
+        const targetGv = parseFloat(gvTargetEl.value);
+        const tol = parseFloat(gvTolEl.value) || 0;
+        const highVol = parseFloat(gvHighVolEl.value);
+        const preDrain = parseFloat(gvPreDrainEl.value) || 0;
+
+        if (!Number.isFinite(targetGv) || !Number.isFinite(highVol)) return;
+        const totalCo2 = ((highVol / conv) * targetGv * density) + preDrain + tol;
+        document.getElementById("pGvResult").textContent = `${totalCo2.toFixed(2)} kg`;
+      });
+
+      document.getElementById("pGvResetBtn")?.addEventListener("click", () => {
+        gvDensityEl.value = "";
+        gvConvEl.value = "";
+        gvTargetEl.value = "";
+        gvTolEl.value = "";
+        gvHighVolEl.value = "";
+        gvPreDrainEl.value = "";
+        document.getElementById("pGvResult").textContent = "— kg";
+      });
+
+      // Interactive Calculator 4: Continew Correction (Part 1 Assay, Part 2 Color, FS Brix)
+      let activeContinewLine = "P1";
+      const continewConfig = {
+        P1: {
+          name: "T760 Part 1",
+          title: "T760 Part 1 • Assay",
+          spec: "Target: 100.00%",
+          target: 100.0,
+          corrPlaceholder: "e.g. 1.00",
+          qaLabel: "FS Assay",
+          qaPlaceholder: "e.g. 98.90",
+          qaUnit: "%"
+        },
+        P2: {
+          name: "T770 Part 2",
+          title: "T770 Part 2 • Color",
+          spec: "Target: 100.00%",
+          target: 100.0,
+          corrPlaceholder: "e.g. -2.50",
+          qaLabel: "FS Color",
+          qaPlaceholder: "e.g. 101.20",
+          qaUnit: "%"
+        },
+        SYRUP: {
+          name: "T720 SS",
+          title: "T720 SS • FS Brix",
+          spec: "Target: 41.07 °Bx",
+          target: 41.07,
+          corrPlaceholder: "e.g. 0.00",
+          qaLabel: "FS Brix",
+          qaPlaceholder: "e.g. 43.77",
+          qaUnit: "°Bx"
+        }
+      };
+
+      const continewCurCorrEl = document.getElementById("pContinewCurCorr");
+      const continewQaValEl = document.getElementById("pContinewQaVal");
+
+      document.querySelectorAll(".p-continew-tab-btn").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const line = tab.dataset.line;
+          const cfg = continewConfig[line];
+          if (!cfg) return;
+          activeContinewLine = line;
+
+          document.querySelectorAll(".p-continew-tab-btn").forEach((b) => b.classList.toggle("active", b === tab));
+          document.querySelectorAll("[data-p-sp]").forEach((sp) => sp.classList.toggle("active-tank", sp.dataset.pSp === line));
+
+          document.getElementById("pContinewTitle").textContent = cfg.title;
+          document.getElementById("pContinewSpec").textContent = cfg.spec;
+          continewCurCorrEl.value = "";
+          continewCurCorrEl.placeholder = cfg.corrPlaceholder;
+          document.getElementById("pContinewQaLabel").textContent = cfg.qaLabel;
+          continewQaValEl.value = "";
+          continewQaValEl.placeholder = cfg.qaPlaceholder;
+          document.getElementById("pContinewQaUnit").textContent = cfg.qaUnit;
+          document.getElementById("pContinewDelta").textContent = "— %";
+          document.getElementById("pContinewNewVal").textContent = "— %";
+        });
+      });
+
+      document.getElementById("pContinewCalcBtn")?.addEventListener("click", () => {
+        const cfg = continewConfig[activeContinewLine];
+        const curCorr = parseFloat(continewCurCorrEl.value) || 0;
+        const qaVal = parseFloat(continewQaValEl.value);
+        if (!Number.isFinite(qaVal) || qaVal <= 0) return;
+
+        const delta = ((cfg.target - qaVal) / qaVal) * 100;
+        const nextCorr = curCorr + delta;
+        const deltaSign = delta >= 0 ? "+" : "";
+        const nextSign = nextCorr >= 0 ? "+" : "";
+
+        document.getElementById("pContinewDelta").textContent = `${deltaSign}${delta.toFixed(2)}%`;
+        document.getElementById("pContinewNewVal").textContent = `${nextSign}${nextCorr.toFixed(2)}%`;
+
+        const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        document.getElementById("pContinewLogList").innerHTML = `
+          <div class="p-continew-history-item">
+            <span><strong>${cfg.name}:</strong> ${curCorr.toFixed(2)}% → ${nextSign}${nextCorr.toFixed(2)}% (${deltaSign}${delta.toFixed(2)}%)</span>
+            <span class="time">${now}</span>
+          </div>
+        `;
+      });
+
+      document.getElementById("pContinewResetBtn")?.addEventListener("click", () => {
+        continewCurCorrEl.value = "";
+        continewQaValEl.value = "";
+        document.getElementById("pContinewDelta").textContent = "— %";
+        document.getElementById("pContinewNewVal").textContent = "— %";
+      });
 
       // 2. Copy link
       const copyBtn = document.getElementById("copyLinkBtn");
