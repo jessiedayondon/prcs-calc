@@ -1416,6 +1416,68 @@
       display: none !important;
     }
 
+    /* MODULE 5: CO2 ADJUSTMENT */
+    #view-co2-adjust.app-view {
+      justify-content: flex-start;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    #view-co2-adjust .input-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 10px;
+    }
+
+    #view-co2-adjust .field-group {
+      min-width: 0;
+    }
+
+    #view-co2-adjust .card {
+      padding: clamp(12px, 1.8dvh, 16px) 14px;
+      gap: clamp(8px, 1.2dvh, 12px);
+    }
+
+    #view-co2-adjust .results-card {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      padding: 14px;
+      gap: 8px;
+    }
+
+    #view-co2-adjust .results-header {
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    #view-co2-adjust .result-row.highlight {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      border-bottom: none;
+      margin-top: 2px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(22, 163, 74, 0.16);
+      text-align: center;
+    }
+
+    #view-co2-adjust .result-row.highlight .result-label {
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    #view-co2-adjust .result-row.highlight .result-value {
+      font-size: clamp(26px, 4dvh, 34px);
+      font-weight: 800;
+      color: #4ade80;
+    }
+
     /* === Moving App Entrance === */
     .app-splash {
       position: fixed;
@@ -1559,6 +1621,7 @@
             <button type="button" class="module-option" data-target="view-calibration">Volume Correction</button>
             <button type="button" class="module-option" data-target="view-gas-volume">Gas Volume</button>
             <button type="button" class="module-option" data-target="view-continew">Continew Correction</button>
+            <button type="button" class="module-option" data-target="view-co2-adjust">CO₂ Adjustment</button>
           </div>
         </div>
 
@@ -2020,6 +2083,89 @@
           </div>
           <div class="continew-history-list" id="continew-history-list"></div>
         </div>
+      </section>
+
+      <!-- MODULE 5: CO2 ADJUSTMENT -->
+      <section id="view-co2-adjust" class="app-view">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">CONSTANTS</span>
+          </div>
+          <div class="input-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="co2AdjDensityConst">CO₂ Density</label>
+              <div class="input-with-unit">
+                <input type="text" id="co2AdjDensityConst" class="app-input" value="1.98" readonly tabindex="-1" />
+                <span class="unit-tag">kg/m³</span>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="co2AdjUnitConst">Unit Conversion</label>
+              <div class="input-with-unit">
+                <input type="text" id="co2AdjUnitConst" class="app-input" value="1000" readonly tabindex="-1" />
+                <span class="unit-tag">L/m³</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">PARAMETERS</span>
+            <span class="spec-pill" id="co2AdjModePill">Auto</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="co2AdjVol">Beverage Volume (V<sub>b</sub>)</label>
+            <div class="input-with-unit">
+              <input type="text" id="co2AdjVol" class="app-input measure-input" inputmode="decimal" placeholder="0" />
+              <span class="unit-tag">L</span>
+            </div>
+          </div>
+
+          <div class="input-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="co2AdjTargetGv">Target GV (GV<sub>t</sub>)</label>
+              <div class="input-with-unit">
+                <input type="number" id="co2AdjTargetGv" class="app-input measure-input" inputmode="decimal" step="any" placeholder="0.00" />
+                <span class="unit-tag">vol</span>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="co2AdjActualGv">Actual GV (GV<sub>a</sub>)</label>
+              <div class="input-with-unit">
+                <input type="number" id="co2AdjActualGv" class="app-input measure-input" inputmode="decimal" step="any" placeholder="0.00" />
+                <span class="unit-tag">vol</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" id="co2AdjCalcBtn" class="btn-calculate">Calculate</button>
+          <button type="button" id="co2AdjResetBtn" class="btn-reset">Reset</button>
+        </div>
+
+        <div class="results-card">
+          <div class="results-header">
+            <span class="results-title">RESULTS</span>
+            <button type="button" class="btn-copy" id="co2AdjCopyBtn">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="co2AdjCopyText">Copy Summary</span>
+            </button>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Condition:</span>
+            <span id="co2AdjResCondition" class="result-value">--</span>
+          </div>
+          <div class="result-row highlight" id="co2AdjHighlightRow">
+            <span class="result-label" id="co2AdjResActionLabel">Adjustment Needed</span>
+            <span id="co2AdjResValue" class="result-value">--</span>
+          </div>
+          </div>
       </section>
     </div>
   </div>
@@ -3562,6 +3708,184 @@ T595,34000,0`;
     })();
   </script>
 
+  <!-- MODULE 5: CO2 ADJUSTMENT SCRIPT -->
+  <script>
+    (function () {
+      const CO2_ADJ_INPUTS_KEY = "co2_adjust_inputs_v1";
+      const CO2_ADJ_RESULTS_KEY = "co2_adjust_results_v1";
+
+      const volInput = document.getElementById("co2AdjVol");
+      const targetGvInput = document.getElementById("co2AdjTargetGv");
+      const actualGvInput = document.getElementById("co2AdjActualGv");
+      const densityConst = document.getElementById("co2AdjDensityConst");
+      const unitConst = document.getElementById("co2AdjUnitConst");
+
+      const modePill = document.getElementById("co2AdjModePill");
+      const resCondition = document.getElementById("co2AdjResCondition");
+      const resActionLabel = document.getElementById("co2AdjResActionLabel");
+      const resValue = document.getElementById("co2AdjResValue");
+      const highlightRow = document.getElementById("co2AdjHighlightRow");
+    
+      const calcBtn = document.getElementById("co2AdjCalcBtn");
+      const resetBtn = document.getElementById("co2AdjResetBtn");
+      const copyBtn = document.getElementById("co2AdjCopyBtn");
+      const copyText = document.getElementById("co2AdjCopyText");
+
+      function formatCommas(input) {
+        const raw = input.value.replace(/[^0-9.]/g, "");
+        const parts = raw.split(".");
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        input.value = parts.length > 1 ? parts[0] + "." + parts[1] : parts[0];
+      }
+
+      function saveInputs() {
+        try {
+          localStorage.setItem(CO2_ADJ_INPUTS_KEY, JSON.stringify({
+            vol: volInput.value,
+            targetGv: targetGvInput.value,
+            actualGv: actualGvInput.value
+          }));
+        } catch {}
+      }
+
+      function loadInputs() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(CO2_ADJ_INPUTS_KEY)) || {};
+          volInput.value = saved.vol ?? "";
+          if (volInput.value) formatCommas(volInput);
+          targetGvInput.value = saved.targetGv ?? "";
+          actualGvInput.value = saved.actualGv ?? "";
+        } catch {}
+      }
+
+      function saveResults(data) {
+        try { localStorage.setItem(CO2_ADJ_RESULTS_KEY, JSON.stringify(data)); } catch {}
+      }
+
+      function clearDisplay() {
+        modePill.textContent = "Auto";
+        resCondition.textContent = "--";
+        resActionLabel.textContent = "Adjustment Needed";
+        resValue.textContent = "--";
+        highlightRow.classList.remove("ok");
+      }
+
+      function renderResult(data) {
+        if (!data) { clearDisplay(); return; }
+        modePill.textContent = data.mode;
+        resCondition.textContent = data.condition;
+        resActionLabel.textContent = data.actionLabel;
+        resValue.textContent = data.value;
+        highlightRow.classList.toggle("ok", true);
+      }
+
+      function loadResults() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(CO2_ADJ_RESULTS_KEY));
+          renderResult(saved);
+        } catch {
+          clearDisplay();
+        }
+      }
+
+      function calculateCo2Adjust() {
+        const density = parseFloat(densityConst.value) || 1.98;
+        const unitConv = parseFloat(unitConst.value) || 1000;
+        const vb = parseFloat(volInput.value.replace(/,/g, ""));
+        const gvt = parseFloat(targetGvInput.value);
+        const gva = parseFloat(actualGvInput.value);
+
+        if (isNaN(vb) || vb <= 0 || isNaN(gvt) || gvt <= 0 || isNaN(gva) || gva < 0) {
+          clearDisplay();
+          resValue.textContent = "Invalid inputs";
+          return;
+        }
+
+        const diff = gvt - gva;
+        let data;
+
+        if (Math.abs(diff) < 0.0001) {
+          data = {
+            mode: "On Target",
+            condition: "On Target",
+            diff: "0.00 vol",
+            actionLabel: "No Adjustment Needed",
+            value: "0.00",
+            note: "Actual GV matches Target GV."
+          };
+        } else if (gva < gvt) {
+          // 1. Low CO2 Volume (Too Little Gas): inject CO2
+          const co2ToAdd = (density / unitConv) * vb * (gvt - gva);
+          data = {
+            mode: "Low CO₂",
+            condition: "Too Little Gas (Inject CO₂)",
+            diff: `+${diff.toFixed(2)} vol`,
+            actionLabel: "CO₂ to Add:",
+            value: `${co2ToAdd.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kg`,
+            note: `Formula: (${density}/${unitConv}) × ${vb.toLocaleString("en-US")} × (${gvt} − ${gva})`
+          };
+        } else {
+          // 2. High CO2 Volume (Too Much Gas): add beverage to dilute
+          const vAdd = vb * ((gva - gvt) / gvt);
+          data = {
+            mode: "High CO₂",
+            condition: "Too Much Gas (Dilute)",
+            diff: `${diff.toFixed(2)} vol`,
+            actionLabel: "Beverage Volume to Add:",
+            value: `${vAdd.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} L`,
+            note: `Formula: ${vb.toLocaleString("en-US")} × (${gva} − ${gvt}) / ${gvt}`
+          };
+        }
+
+        renderResult(data);
+        saveInputs();
+        saveResults(data);
+      }
+
+      volInput.addEventListener("input", () => {
+        formatCommas(volInput);
+        saveInputs();
+      });
+      [targetGvInput, actualGvInput].forEach((inp) => inp.addEventListener("input", saveInputs));
+
+      calcBtn.addEventListener("click", calculateCo2Adjust);
+
+      resetBtn.addEventListener("click", () => {
+        try {
+          localStorage.removeItem(CO2_ADJ_INPUTS_KEY);
+          localStorage.removeItem(CO2_ADJ_RESULTS_KEY);
+        } catch {}
+        volInput.value = "";
+        targetGvInput.value = "";
+        actualGvInput.value = "";
+        clearDisplay();
+      });
+
+      copyBtn.addEventListener("click", () => {
+        const summary = [
+          `CO₂ Adjustment (${modePill.textContent})`,
+          `Beverage Volume: ${volInput.value || "0"} L`,
+          `Target GV: ${targetGvInput.value || "0"} | Actual GV: ${actualGvInput.value || "0"}`,
+          `${resActionLabel.textContent} ${resValue.textContent}`
+        ].join("\n");
+
+        const temp = document.createElement("textarea");
+        temp.value = summary;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        copyText.textContent = "Copied!";
+        setTimeout(() => { copyText.textContent = "Copy Summary"; }, 1500);
+      });
+
+      loadInputs();
+      loadResults();
+    })();
+  </script>
+  
   <!-- AUTOMATIC SERVICE WORKER UPDATE & SYNC -->
   <script>
     if ("serviceWorker" in navigator) {
